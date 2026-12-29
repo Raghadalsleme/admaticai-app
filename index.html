@@ -310,90 +310,169 @@ $('#download').onclick=()=>{
 };
 </script>
 
-<!-- Salla Embedded SDK initialization -->
+<!-- Salla Embedded SDK initialization + temporary diagnostics -->
 <script>
-(async function initializeAdMaticInsideSalla(){
+(async function initializeAdMaticInsideSalla() {
+  // Keep the standalone GitHub Pages preview unchanged.
+  if (window.parent === window) return;
 
-  // Keep the standalone GitHub Pages preview working.
-  if(window.parent===window)return;
-
-  const VERIFY_SESSION_URL=
+  const VERIFY_SESSION_URL =
     "https://nincaaxgnnpdohiutath.supabase.co/functions/v1/verify-salla-session";
 
-  const setStatus=message=>{
-    const status=document.getElementById("status");
-    if(status)status.textContent=message;
+  let embedded = null;
+  let sdkInitialized = false;
+  let readySignalled = false;
+  let stage = "starting";
+
+  // Visible diagnostics: never display or log the session token.
+  const panel = document.createElement("div");
+  panel.id = "admatic-salla-diagnostic";
+  panel.setAttribute("role", "status");
+  panel.style.cssText = [
+    "position:fixed",
+    "z-index:2147483647",
+    "top:12px",
+    "left:12px",
+    "right:12px",
+    "padding:14px 16px",
+    "border:1px solid #9b72ff",
+    "border-radius:14px",
+    "background:#171326",
+    "color:#f7f3ff",
+    "font:14px/1.7 system-ui,sans-serif",
+    "direction:rtl",
+    "box-shadow:0 10px 30px #0008",
+    "white-space:pre-wrap"
+  ].join(";");
+
+  panel.textContent = "AdMatic AI: جاري بدء الاتصال بسلة...";
+  document.body.appendChild(panel);
+
+  const show = (message) => {
+    panel.textContent = message;
+    const status = document.getElementById("status");
+    if (status) status.textContent = message;
   };
 
-  let embedded;
+  const withTimeout = (promise, ms, label) =>
+    Promise.race([
+      promise,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error(label)), ms)
+      )
+    ]);
 
-  try{
-    if(!window.salla||!window.salla.embedded){
-      throw new Error("Salla Embedded SDK did not load.");
+  try {
+    stage = "sdk_lookup";
+    show("المرحلة 1/4: التحقق من تحميل مكتبة سلة...");
+
+    embedded =
+      window.Salla?.embedded ||
+      window.salla?.embedded ||
+      null;
+
+    if (!embedded || typeof embedded.init !== "function") {
+      throw new Error("SDK_NOT_AVAILABLE");
     }
 
-    embedded=window.salla.embedded;
+    stage = "sdk_init";
+    show("المرحلة 2/4: جاري تهيئة الاتصال مع لوحة سلة...");
 
-    // Initialize the communication bridge.
-    await embedded.init({debug:true});
+    await withTimeout(
+      embedded.init({ debug: true }),
+      15000,
+      "SDK_INIT_TIMEOUT"
+    );
+    sdkInitialized = true;
 
-    // Get the temporary Salla session token.
-    const token=embedded.auth.getToken();
+    stage = "get_token";
+    show("المرحلة 3/4: جاري الحصول على جلسة المتجر...");
 
-    if(!token){
-      throw new Error("No Salla session token was provided.");
+    const token = embedded.auth?.getToken?.();
+    if (typeof token !== "string" || !token.trim()) {
+      throw new Error("SESSION_TOKEN_NOT_FOUND");
     }
 
-    // Prevent requests to an unconfigured endpoint.
-    if(VERIFY_SESSION_URL.includes("YOUR_PROJECT_REF")){
-      throw new Error("Supabase project reference is not configured.");
+    if (VERIFY_SESSION_URL.includes("YOUR_PROJECT_REF")) {
+      throw new Error("SUPABASE_URL_NOT_CONFIGURED");
     }
 
-    // Verify the session on the backend.
-    const response=await fetch(VERIFY_SESSION_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({token})
-    });
+    stage = "backend_verify";
+    show("المرحلة 4/4: جاري التحقق الآمن من جلسة المتجر...");
 
-    const result=await response.json().catch(()=>({}));
-
-    if(!response.ok||result.ok!==true||!result.merchant_id){
-      throw new Error(result.error||"Salla session verification failed.");
-    }
-
-    // Keep non-secret merchant information in memory only.
-    window.admaticSallaSession={
-      merchantId:result.merchant_id,
-      userId:result.user_id||null
-    };
-
-    // Set the native Salla page title.
-    embedded.page.setTitle("AdMatic AI");
-
-    // Signal readiness only after backend verification.
-    embedded.ready();
-
-    setStatus("تم الاتصال بمتجر سلة بنجاح.");
-    console.info("AdMatic AI: Salla session verified.");
-
-  }catch(error){
-    console.error("AdMatic AI Salla initialization failed:",error);
-
-    setStatus(
-      "تعذر الاتصال بسلة: "+
-      (error&&error.message?error.message:"خطأ غير معروف")
+    const response = await withTimeout(
+      fetch(VERIFY_SESSION_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token })
+      }),
+      20000,
+      "BACKEND_REQUEST_TIMEOUT"
     );
 
-    if(embedded&&typeof embedded.destroy==="function"){
-      try{
-        embedded.destroy();
-      }catch(cleanupError){
-        console.error("Salla SDK cleanup failed:",cleanupError);
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.ok !== true || !result.merchant_id) {
+      const reason =
+        result.diagnostic ||
+        result.error ||
+        "SESSION_VERIFICATION_FAILED";
+      throw new Error("BACKEND_" + response.status + ": " + reason);
+    }
+
+    // Keep only non-secret identity data in browser memory.
+    window.admaticSallaSession = {
+      merchantId: result.merchant_id,
+      userId: result.user_id || null
+    };
+
+    try {
+      embedded.page?.setTitle?.("AdMatic AI");
+    } catch (titleError) {
+      console.warn("Could not set embedded page title.");
+    }
+
+    if (!readySignalled) {
+      embedded.ready();
+      readySignalled = true;
+    }
+
+    stage = "ready";
+    show("تم الاتصال بمتجر سلة بنجاح. يمكنك استخدام AdMatic AI.");
+    console.info("AdMatic Salla initialization completed.");
+
+  } catch (error) {
+    const message =
+      error && typeof error.message === "string"
+        ? error.message
+        : "UNKNOWN_ERROR";
+
+    // Log only the stage and safe error text; never log the token.
+    console.error("AdMatic Salla diagnostic:", {
+      stage,
+      error: message
+    });
+
+    show(
+      "تعذر الاتصال بسلة.\n" +
+      "مرحلة الفشل: " + stage + "\n" +
+      "رمز التشخيص: " + message + "\n" +
+      "يرجى إرسال هذه الرسالة للدعم."
+    );
+
+    // Temporary diagnostic behavior:
+    // If the SDK bridge initialized, dismiss Salla's loading overlay so
+    // the merchant can read the error panel. Backend operations remain
+    // protected and must not run without successful session verification.
+    if (sdkInitialized && embedded && !readySignalled) {
+      try {
+        embedded.ready();
+        readySignalled = true;
+      } catch (readyError) {
+        console.warn("Could not dismiss Salla loading overlay.");
       }
     }
   }
-
 })();
 </script>
 
