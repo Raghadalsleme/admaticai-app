@@ -1,32 +1,401 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d1d"><meta name="description" content="AdMatic AI — حوّل صور منتجاتك إلى أفكار إعلانية وفيديوهات بالذكاء الاصطناعي.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1d">
+<meta name="description" content="AdMatic AI — حوّل صور منتجاتك إلى أفكار إعلانية وفيديوهات بالذكاء الاصطناعي.">
 <title>AdMatic AI — AI Video Ads</title>
+
+<!-- Salla Embedded SDK -->
+<script src="https://unpkg.com/@salla.sa/embedded-sdk/dist/umd/index.js"></script>
+
 <style>
-:root{--bg:#0e0b18;--panel:#171326;--panel2:#201a34;--line:#342a50;--text:#f7f3ff;--muted:#b6abc9;--purple:#9b72ff;--pink:#d28cff;--mint:#8ce8d1;--danger:#ff9caa;--shadow:0 18px 60px #0006}*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#4a2a7b55,transparent),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),#6039bd);display:grid;place-items:center;box-shadow:0 8px 24px #8a5bff55;font-weight:900}.top-actions{display:flex;gap:10px;align-items:center}.pill,.btn,.select,textarea,.field{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 14px}.btn{background:linear-gradient(135deg,#9b72ff,#7047d2);border:0;font-weight:700;box-shadow:0 8px 22px #754ad044}.btn.secondary{background:var(--panel2);border:1px solid var(--line);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin:24px 0 30px}.eyebrow{color:var(--mint);font-weight:700;letter-spacing:.04em}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.13;margin:12px 0}.grad{background:linear-gradient(90deg,#d3a4ff,#8ce8d1);color:transparent;background-clip:text}.sub{color:var(--muted);max-width:650px;font-size:17px}.hero-card,.card{background:linear-gradient(145deg,#1d1730,#151122);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.mock{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(145deg,#32234d,#171326);border:1px solid #574477;display:grid;place-items:center;position:relative;overflow:hidden}.mock:before,.mock:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);background:#b58aff22}.mock:before{width:240px;height:240px;top:-70px;right:-30px}.mock:after{width:180px;height:180px;bottom:-70px;left:-30px}.play{width:76px;height:76px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff55;display:grid;place-items:center;font-size:28px;z-index:1}.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.stat{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--muted)}.stat b{color:var(--text)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.section-title{font-size:23px;margin:32px 0 14px}.label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}.upload{min-height:220px;border:1.5px dashed #7256a5;border-radius:17px;background:#211936;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;overflow:hidden}.upload img{max-width:100%;max-height:230px;object-fit:contain;border-radius:12px}.upload input{display:none}.upload .ico{font-size:34px}.formgroup{margin-bottom:17px}.select,textarea,.field{width:100%;outline:none}.select:focus,textarea:focus,.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b72ff22}textarea{min-height:105px;resize:vertical}.seg{display:flex;gap:10px}.seg button{flex:1;padding:13px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}.seg button.active{border-color:var(--purple);background:#6943a833;color:white;box-shadow:inset 0 0 0 1px var(--purple)}.preview{min-height:250px;display:grid;place-items:center;background:#100d1b;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:center;color:var(--muted)}.preview img{max-width:100%;max-height:300px}.status{font-size:13px;color:var(--mint);margin-top:10px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.plan.featured{border-color:var(--purple);box-shadow:0 0 0 1px #9b72ff55}.price{font-size:30px;font-weight:850;margin:8px 0}.plan ul{padding-inline-start:20px;color:var(--muted)}.foot{margin:38px 0 10px;color:var(--muted);font-size:13px;text-align:center}.badge{font-size:11px;border-radius:30px;background:#8ce8d122;color:var(--mint);padding:5px 9px}.notice{padding:12px 14px;border-radius:12px;background:#ffcf7020;border:1px solid #ffcf7044;color:#ffe0a2;font-size:13px}.hidden{display:none!important}@media(max-width:800px){.wrap{padding:16px}.hero,.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.hero{margin-top:12px}.top{align-items:flex-start}.hero-card{padding:14px}}@media(min-width:801px){.workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">A</div><span>AdMatic <span class="grad">AI</span></span><span class="badge">BETA</span></div><div class="top-actions"><button class="pill" id="langBtn">English</button><span class="pill" id="planPill">Starter · 5 videos</span></div></header>
-<section class="hero"><div><div class="eyebrow" data-ar="استوديو إعلاناتك بالذكاء الاصطناعي" data-en="Your AI-powered ad studio">استوديو إعلاناتك بالذكاء الاصطناعي</div><h1 data-ar="حوّل صورة منتجك إلى <span class='grad'>إعلان يستحق المشاهدة</span>" data-en="Turn a product photo into an <span class='grad'>ad worth watching</span>">حوّل صورة منتجك إلى <span class="grad">إعلان يستحق المشاهدة</span></h1><p class="sub" data-ar="أنشئ فكرة الإعلان، واختر أسلوب الفيديو والصوت، وجهّز محتوى تسويقيًا يناسب متجرك — من صورة واحدة." data-en="Create an ad concept, choose a video style and voice, and prepare marketing content for your store — from one image.">أنشئ فكرة الإعلان، واختر أسلوب الفيديو والصوت، وجهّز محتوى تسويقيًا يناسب متجرك — من صورة واحدة.</p><div class="statrow"><div class="stat"><b>5 / 15 / 40</b> <span data-ar="فيديو حسب الباقة" data-en="videos by plan">فيديو حسب الباقة</span></div><div class="stat"><b>AR + EN</b> <span data-ar="محتوى ثنائي اللغة" data-en="Bilingual content">محتوى ثنائي اللغة</span></div></div></div><div class="hero-card"><div class="mock"><div class="play">▶</div></div><div style="display:flex;justify-content:space-between;margin-top:14px"><b data-ar="من صورة إلى فكرة إعلانية" data-en="From image to ad concept">من صورة إلى فكرة إعلانية</b><span class="badge" data-ar="معاينة الواجهة" data-en="UI preview">معاينة الواجهة</span></div></div></section>
+:root{--bg:#0e0b18;--panel:#171326;--panel2:#201a34;--line:#342a50;--text:#f7f3ff;--muted:#b6abc9;--purple:#9b72ff;--pink:#d28cff;--mint:#8ce8d1;--danger:#ff9caa;--shadow:0 18px 60px #0006}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#4a2a7b55,transparent),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),#6039bd);display:grid;place-items:center;box-shadow:0 8px 24px #8a5bff55;font-weight:900}
+.top-actions{display:flex;gap:10px;align-items:center}
+.pill,.btn,.select,textarea,.field{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 14px}
+.btn{background:linear-gradient(135deg,#9b72ff,#7047d2);border:0;font-weight:700;box-shadow:0 8px 22px #754ad044}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin:24px 0 30px}
+.eyebrow{color:var(--mint);font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.13;margin:12px 0}
+.grad{background:linear-gradient(90deg,#d3a4ff,#8ce8d1);color:transparent;background-clip:text}
+.sub{color:var(--muted);max-width:650px;font-size:17px}
+.hero-card,.card{background:linear-gradient(145deg,#1d1730,#151122);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.mock{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(145deg,#32234d,#171326);border:1px solid #574477;display:grid;place-items:center;position:relative;overflow:hidden}
+.mock:before,.mock:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);background:#b58aff22}
+.mock:before{width:240px;height:240px;top:-70px;right:-30px}
+.mock:after{width:180px;height:180px;bottom:-70px;left:-30px}
+.play{width:76px;height:76px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff55;display:grid;place-items:center;font-size:28px;z-index:1}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--muted)}
+.stat b{color:var(--text)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.section-title{font-size:23px;margin:32px 0 14px}
+.label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+.upload{min-height:220px;border:1.5px dashed #7256a5;border-radius:17px;background:#211936;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;overflow:hidden}
+.upload img{max-width:100%;max-height:230px;object-fit:contain;border-radius:12px}
+.upload input{display:none}
+.upload .ico{font-size:34px}
+.formgroup{margin-bottom:17px}
+.select,textarea,.field{width:100%;outline:none}
+.select:focus,textarea:focus,.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b72ff22}
+textarea{min-height:105px;resize:vertical}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;padding:13px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.seg button.active{border-color:var(--purple);background:#6943a833;color:white;box-shadow:inset 0 0 0 1px var(--purple)}
+.preview{min-height:250px;display:grid;place-items:center;background:#100d1b;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:center;color:var(--muted)}
+.preview img{max-width:100%;max-height:300px}
+.status{font-size:13px;color:var(--mint);margin-top:10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.plan.featured{border-color:var(--purple);box-shadow:0 0 0 1px #9b72ff55}
+.price{font-size:30px;font-weight:850;margin:8px 0}
+.plan ul{padding-inline-start:20px;color:var(--muted)}
+.foot{margin:38px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+.badge{font-size:11px;border-radius:30px;background:#8ce8d122;color:var(--mint);padding:5px 9px}
+.notice{padding:12px 14px;border-radius:12px;background:#ffcf7020;border:1px solid #ffcf7044;color:#ffe0a2;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:800px){.wrap{padding:16px}.hero,.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.hero{margin-top:12px}.top{align-items:flex-start}.hero-card{padding:14px}}
+@media(min-width:801px){.workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="top">
+<div class="brand">
+<div class="logo">A</div>
+<span>AdMatic <span class="grad">AI</span></span>
+<span class="badge">BETA</span>
+</div>
+<div class="top-actions">
+<button class="pill" id="langBtn">English</button>
+<span class="pill" id="planPill">Starter · 5 videos</span>
+</div>
+</header>
+
+<section class="hero">
+<div>
+<div class="eyebrow" data-ar="استوديو إعلاناتك بالذكاء الاصطناعي" data-en="Your AI-powered ad studio">استوديو إعلاناتك بالذكاء الاصطناعي</div>
+<h1 data-ar="حوّل صورة منتجك إلى <span class='grad'>إعلان يستحق المشاهدة</span>" data-en="Turn a product photo into an <span class='grad'>ad worth watching</span>">حوّل صورة منتجك إلى <span class="grad">إعلان يستحق المشاهدة</span></h1>
+<p class="sub" data-ar="أنشئ فكرة الإعلان، واختر أسلوب الفيديو والصوت، وجهّز محتوى تسويقيًا يناسب متجرك — من صورة واحدة." data-en="Create an ad concept, choose a video style and voice, and prepare marketing content for your store — from one image.">أنشئ فكرة الإعلان، واختر أسلوب الفيديو والصوت، وجهّز محتوى تسويقيًا يناسب متجرك — من صورة واحدة.</p>
+<div class="statrow">
+<div class="stat"><b>5 / 15 / 40</b> <span data-ar="فيديو حسب الباقة" data-en="videos by plan">فيديو حسب الباقة</span></div>
+<div class="stat"><b>AR + EN</b> <span data-ar="محتوى ثنائي اللغة" data-en="Bilingual content">محتوى ثنائي اللغة</span></div>
+</div>
+</div>
+
+<div class="hero-card">
+<div class="mock"><div class="play">▶</div></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px">
+<b data-ar="من صورة إلى فكرة إعلانية" data-en="From image to ad concept">من صورة إلى فكرة إعلانية</b>
+<span class="badge" data-ar="معاينة الواجهة" data-en="UI preview">معاينة الواجهة</span>
+</div>
+</div>
+</section>
+
 <h2 class="section-title" data-ar="أنشئ إعلانك" data-en="Create your ad">أنشئ إعلانك</h2>
-<section class="grid"><div class="card"><div class="formgroup"><label class="label" data-ar="صورة المنتج" data-en="Product image">صورة المنتج</label><label class="upload" for="imageInput" id="drop"><div id="uploadPrompt"><div class="ico">＋</div><b data-ar="ارفع صورة المنتج" data-en="Upload product image">ارفع صورة المنتج</b><div class="label" data-ar="PNG أو JPG — يفضّل صورة واضحة" data-en="PNG or JPG — clear images work best">PNG أو JPG — يفضّل صورة واضحة</div></div><img id="imagePreview" class="hidden" alt="Product preview"></label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"></div>
-<div class="formgroup"><label class="label" data-ar="اسم المنتج" data-en="Product name">اسم المنتج</label><input class="field" id="productName" placeholder="مثال: عطر روز / e.g. Rose perfume"></div>
-<div class="formgroup"><label class="label" data-ar="وصف الإعلان أو نقاط البيع" data-en="Ad brief or selling points">وصف الإعلان أو نقاط البيع</label><textarea id="brief" placeholder="ما الذي يميز المنتج؟ من الجمهور المستهدف؟ / What makes it special?"></textarea></div>
-<div class="formgroup"><label class="label" data-ar="جودة الفيديو" data-en="Video quality">جودة الفيديو</label><div class="seg"><button class="active" data-quality="standard"><b>Standard</b><br><small data-ar="قياسي" data-en="Balanced">قياسي</small></button><button data-quality="cinematic"><b>Cinematic</b><br><small data-ar="سينمائي" data-en="Premium look">سينمائي</small></button></div></div>
-<div class="formgroup"><label class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label><select class="select" id="voiceLang"><option value="ar">العربية</option><option value="en">English</option></select></div>
-<div class="formgroup"><label class="label" data-ar="اللهجة / النبرة" data-en="Accent / tone">اللهجة / النبرة</label><select class="select" id="accent"><option>السعودية — Saudi</option><option>الخليجية — Gulf</option><option>العربية الفصحى — Modern Standard Arabic</option><option>English — Neutral</option></select></div>
-<button class="btn" style="width:100%" id="generate">✦ <span data-ar="إنشاء تصور الإعلان" data-en="Create ad concept">إنشاء تصور الإعلان</span></button><div class="status" id="status" aria-live="polite"></div>
-</div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b data-ar="معاينة الإعلان" data-en="Ad preview">معاينة الإعلان</b><span class="badge" data-ar="نموذج تجريبي" data-en="Demo mode">نموذج تجريبي</span></div><div class="preview" id="preview"><div><div style="font-size:34px">✧</div><b data-ar="ستظهر معاينة منتجك هنا" data-en="Your product preview appears here">ستظهر معاينة منتجك هنا</b><p class="label" data-ar="ارفع صورة وابدأ بإنشاء تصور الإعلان" data-en="Upload an image to create an ad concept">ارفع صورة وابدأ بإنشاء تصور الإعلان</p></div></div><div class="formgroup" style="margin-top:16px"><label class="label" data-ar="النص الإعلاني المقترح" data-en="Suggested ad copy">النص الإعلاني المقترح</label><textarea id="copy" readonly placeholder="سيظهر النص المقترح هنا بعد إنشاء التصور..."></textarea></div><button class="btn secondary" id="download" disabled style="width:100%" data-ar="تنزيل النص الإعلاني" data-en="Download ad copy">تنزيل النص الإعلاني</button><p class="notice" style="margin-top:14px" data-ar="هذه نسخة واجهة تجريبية: إنشاء التصور والنص محليًا فقط. توليد الفيديو الفعلي، الصوت، الدفع وربط Higgsfield غير مفعّلة حتى دمج واجهات API والخلفية." data-en="Demo interface: concept and copy are generated locally only. Actual video, voice, payments and Higgsfield integration are not active until backend APIs are connected.">هذه نسخة واجهة تجريبية: إنشاء التصور والنص محليًا فقط. توليد الفيديو الفعلي، الصوت، الدفع وربط Higgsfield غير مفعّلة حتى دمج واجهات API والخلفية.</p></div></section>
-<h2 class="section-title" data-ar="باقات AdMatic AI" data-en="AdMatic AI plans">باقات AdMatic AI</h2><section class="plans"><article class="plan"><span class="badge">Starter</span><div class="price">59 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div><b data-ar="5 فيديوهات شهريًا" data-en="5 videos / month">5 فيديوهات شهريًا</b><ul><li data-ar="4 قياسية + 1 سينمائي" data-en="4 Standard + 1 Cinematic">4 قياسية + 1 سينمائي</li><li data-ar="نص إعلاني مقترح" data-en="Suggested ad copy">نص إعلاني مقترح</li><li data-ar="اختيار اللغة والصوت" data-en="Language and voice options">اختيار اللغة والصوت</li></ul></article><article class="plan featured"><span class="badge">PRO · Popular</span><div class="price">149 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div><b data-ar="15 فيديو شهريًا" data-en="15 videos / month">15 فيديو شهريًا</b><ul><li data-ar="12 قياسية + 3 سينمائية" data-en="12 Standard + 3 Cinematic">12 قياسية + 3 سينمائية</li><li data-ar="خيارات صوت أكثر" data-en="More voice options">خيارات صوت أكثر</li><li data-ar="تخصيص هوية المتجر" data-en="Store branding">تخصيص هوية المتجر</li></ul></article><article class="plan"><span class="badge">Business</span><div class="price">399 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div><b data-ar="40 فيديو شهريًا" data-en="40 videos / month">40 فيديو شهريًا</b><ul><li data-ar="32 قياسية + 8 سينمائية" data-en="32 Standard + 8 Cinematic">32 قياسية + 8 سينمائية</li><li data-ar="قوالب متقدمة" data-en="Advanced templates">قوالب متقدمة</li><li data-ar="أولوية في المعالجة" data-en="Priority processing">أولوية في المعالجة</li></ul></article></section>
-<footer class="foot">© <span id="year"></span> AdMatic AI · <span data-ar="موقع تعريفي ونموذج أولي للواجهة" data-en="Product website and UI prototype">موقع تعريفي ونموذج أولي للواجهة</span><br><span data-ar="الباقات والأسعار المعروضة مقترحة وقابلة للتغيير قبل الإطلاق." data-en="Displayed plans and prices are proposed and may change before launch.">الباقات والأسعار المعروضة مقترحة وقابلة للتغيير قبل الإطلاق.</span></footer>
+
+<section class="grid">
+<div class="card">
+
+<div class="formgroup">
+<label class="label" data-ar="صورة المنتج" data-en="Product image">صورة المنتج</label>
+<label class="upload" for="imageInput" id="drop">
+<div id="uploadPrompt">
+<div class="ico">＋</div>
+<b data-ar="ارفع صورة المنتج" data-en="Upload product image">ارفع صورة المنتج</b>
+<div class="label" data-ar="PNG أو JPG — يفضّل صورة واضحة" data-en="PNG or JPG — clear images work best">PNG أو JPG — يفضّل صورة واضحة</div>
+</div>
+<img id="imagePreview" class="hidden" alt="Product preview">
+</label>
+<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+</div>
+
+<div class="formgroup">
+<label class="label" data-ar="اسم المنتج" data-en="Product name">اسم المنتج</label>
+<input class="field" id="productName" placeholder="مثال: عطر روز / e.g. Rose perfume">
+</div>
+
+<div class="formgroup">
+<label class="label" data-ar="وصف الإعلان أو نقاط البيع" data-en="Ad brief or selling points">وصف الإعلان أو نقاط البيع</label>
+<textarea id="brief" placeholder="ما الذي يميز المنتج؟ من الجمهور المستهدف؟ / What makes it special?"></textarea>
+</div>
+
+<div class="formgroup">
+<label class="label" data-ar="جودة الفيديو" data-en="Video quality">جودة الفيديو</label>
+<div class="seg">
+<button class="active" data-quality="standard"><b>Standard</b><br><small data-ar="قياسي" data-en="Balanced">قياسي</small></button>
+<button data-quality="cinematic"><b>Cinematic</b><br><small data-ar="سينمائي" data-en="Premium look">سينمائي</small></button>
+</div>
+</div>
+
+<div class="formgroup">
+<label class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label>
+<select class="select" id="voiceLang">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</div>
+
+<div class="formgroup">
+<label class="label" data-ar="اللهجة / النبرة" data-en="Accent / tone">اللهجة / النبرة</label>
+<select class="select" id="accent">
+<option>السعودية — Saudi</option>
+<option>الخليجية — Gulf</option>
+<option>العربية الفصحى — Modern Standard Arabic</option>
+<option>English — Neutral</option>
+</select>
+</div>
+
+<button class="btn" style="width:100%" id="generate">✦ <span data-ar="إنشاء تصور الإعلان" data-en="Create ad concept">إنشاء تصور الإعلان</span></button>
+<div class="status" id="status" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<b data-ar="معاينة الإعلان" data-en="Ad preview">معاينة الإعلان</b>
+<span class="badge" data-ar="نموذج تجريبي" data-en="Demo mode">نموذج تجريبي</span>
+</div>
+
+<div class="preview" id="preview">
+<div>
+<div style="font-size:34px">✧</div>
+<b data-ar="ستظهر معاينة منتجك هنا" data-en="Your product preview appears here">ستظهر معاينة منتجك هنا</b>
+<p class="label" data-ar="ارفع صورة وابدأ بإنشاء تصور الإعلان" data-en="Upload an image to create an ad concept">ارفع صورة وابدأ بإنشاء تصور الإعلان</p>
+</div>
+</div>
+
+<div class="formgroup" style="margin-top:16px">
+<label class="label" data-ar="النص الإعلاني المقترح" data-en="Suggested ad copy">النص الإعلاني المقترح</label>
+<textarea id="copy" readonly placeholder="سيظهر النص المقترح هنا بعد إنشاء التصور..."></textarea>
+</div>
+
+<button class="btn secondary" id="download" disabled style="width:100%" data-ar="تنزيل النص الإعلاني" data-en="Download ad copy">تنزيل النص الإعلاني</button>
+
+<p class="notice" style="margin-top:14px" data-ar="هذه نسخة واجهة تجريبية: إنشاء التصور والنص محليًا فقط. توليد الفيديو الفعلي، الصوت، الدفع وربط Higgsfield غير مفعّلة حتى دمج واجهات API والخلفية." data-en="Demo interface: concept and copy are generated locally only. Actual video, voice, payments and Higgsfield integration are not active until backend APIs are connected.">هذه نسخة واجهة تجريبية: إنشاء التصور والنص محليًا فقط. توليد الفيديو الفعلي، الصوت، الدفع وربط Higgsfield غير مفعّلة حتى دمج واجهات API والخلفية.</p>
+</div>
+</section>
+
+<h2 class="section-title" data-ar="باقات AdMatic AI" data-en="AdMatic AI plans">باقات AdMatic AI</h2>
+
+<section class="plans">
+<article class="plan">
+<span class="badge">Starter</span>
+<div class="price">59 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
+<b data-ar="5 فيديوهات شهريًا" data-en="5 videos / month">5 فيديوهات شهريًا</b>
+<ul>
+<li data-ar="4 قياسية + 1 سينمائي" data-en="4 Standard + 1 Cinematic">4 قياسية + 1 سينمائي</li>
+<li data-ar="نص إعلاني مقترح" data-en="Suggested ad copy">نص إعلاني مقترح</li>
+<li data-ar="اختيار اللغة والصوت" data-en="Language and voice options">اختيار اللغة والصوت</li>
+</ul>
+</article>
+
+<article class="plan featured">
+<span class="badge">PRO · Popular</span>
+<div class="price">149 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
+<b data-ar="15 فيديو شهريًا" data-en="15 videos / month">15 فيديو شهريًا</b>
+<ul>
+<li data-ar="12 قياسية + 3 سينمائية" data-en="12 Standard + 3 Cinematic">12 قياسية + 3 سينمائية</li>
+<li data-ar="خيارات صوت أكثر" data-en="More voice options">خيارات صوت أكثر</li>
+<li data-ar="تخصيص هوية المتجر" data-en="Store branding">تخصيص هوية المتجر</li>
+</ul>
+</article>
+
+<article class="plan">
+<span class="badge">Business</span>
+<div class="price">399 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
+<b data-ar="40 فيديو شهريًا" data-en="40 videos / month">40 فيديو شهريًا</b>
+<ul>
+<li data-ar="32 قياسية + 8 سينمائية" data-en="32 Standard + 8 Cinematic">32 قياسية + 8 سينمائية</li>
+<li data-ar="قوالب متقدمة" data-en="Advanced templates">قوالب متقدمة</li>
+<li data-ar="أولوية في المعالجة" data-en="Priority processing">أولوية في المعالجة</li>
+</ul>
+</article>
+</section>
+
+<footer class="foot">
+© <span id="year"></span> AdMatic AI ·
+<span data-ar="موقع تعريفي ونموذج أولي للواجهة" data-en="Product website and UI prototype">موقع تعريفي ونموذج أولي للواجهة</span>
+<br>
+<span data-ar="الباقات والأسعار المعروضة مقترحة وقابلة للتغيير قبل الإطلاق." data-en="Displayed plans and prices are proposed and may change before launch.">الباقات والأسعار المعروضة مقترحة وقابلة للتغيير قبل الإطلاق.</span>
+</footer>
+
 </main>
+
+<!-- Original AdMatic AI functionality -->
 <script>
-const $=s=>document.querySelector(s);let lang='ar',quality='standard',imageUrl='';$('#year').textContent=new Date().getFullYear();
-$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'English':'العربية';document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});};
-document.querySelectorAll('[data-quality]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-quality]').forEach(x=>x.classList.remove('active'));b.classList.add('active');quality=b.dataset.quality});
-$('#imageInput').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert(lang==='ar'?'اختر صورة PNG أو JPG أو WebP':'Choose PNG, JPG or WebP');return}if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(f);$('#imagePreview').src=imageUrl;$('#imagePreview').classList.remove('hidden');$('#uploadPrompt').classList.add('hidden');$('#preview').innerHTML='';const img=document.createElement('img');img.src=imageUrl;img.alt='Product preview';$('#preview').appendChild(img)};
-$('#generate').onclick=()=>{const name=$('#productName').value.trim()||(lang==='ar'?'منتجك':'Your product');const brief=$('#brief').value.trim();if(!imageUrl){$('#status').textContent=lang==='ar'?'ارفع صورة المنتج أولًا.':'Upload a product image first.';return}const q=quality==='standard'?(lang==='ar'?'إعلان أنيق وواضح يبرز مزايا':'A clean, balanced ad highlighting'):(lang==='ar'?'إعلان سينمائي فاخر يبرز تفاصيل':'A premium cinematic ad showcasing');const copy=lang==='ar'?`${name} — ${q} ${brief||'تفاصيل المنتج وجودته.'}. اكتشفه الآن واجعل تجربتك مختلفة.`:`${name} — ${q} ${brief||'the product details and quality.'} Discover it today and make your experience stand out.`;$('#copy').value=copy;$('#status').textContent=lang==='ar'?'تم إنشاء تصور نصي تجريبي. لم يتم توليد فيديو فعلي.':'Demo ad copy created. No actual video was generated.';$('#download').disabled=false};
-$('#download').onclick=()=>{const blob=new Blob([$('#copy').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='admatic-ad-copy.txt';a.click();URL.revokeObjectURL(a.href)};
-</script></body></html>
+const $=s=>document.querySelector(s);
+let lang='ar',quality='standard',imageUrl='';
+$('#year').textContent=new Date().getFullYear();
+
+$('#langBtn').onclick=()=>{
+  lang=lang==='ar'?'en':'ar';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('#langBtn').textContent=lang==='ar'?'English':'العربية';
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{
+    el.innerHTML=el.dataset[lang];
+  });
+};
+
+document.querySelectorAll('[data-quality]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-quality]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  quality=b.dataset.quality;
+});
+
+$('#imageInput').onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){
+    alert(lang==='ar'?'اختر صورة PNG أو JPG أو WebP':'Choose PNG, JPG or WebP');
+    return;
+  }
+  if(imageUrl)URL.revokeObjectURL(imageUrl);
+  imageUrl=URL.createObjectURL(f);
+  $('#imagePreview').src=imageUrl;
+  $('#imagePreview').classList.remove('hidden');
+  $('#uploadPrompt').classList.add('hidden');
+  $('#preview').innerHTML='';
+  const img=document.createElement('img');
+  img.src=imageUrl;
+  img.alt='Product preview';
+  $('#preview').appendChild(img);
+};
+
+$('#generate').onclick=()=>{
+  const name=$('#productName').value.trim()||(lang==='ar'?'منتجك':'Your product');
+  const brief=$('#brief').value.trim();
+
+  if(!imageUrl){
+    $('#status').textContent=lang==='ar'?'ارفع صورة المنتج أولًا.':'Upload a product image first.';
+    return;
+  }
+
+  const q=quality==='standard'
+    ?(lang==='ar'?'إعلان أنيق وواضح يبرز مزايا':'A clean, balanced ad highlighting')
+    :(lang==='ar'?'إعلان سينمائي فاخر يبرز تفاصيل':'A premium cinematic ad showcasing');
+
+  const copy=lang==='ar'
+    ?`${name} — ${q} ${brief||'تفاصيل المنتج وجودته.'}. اكتشفه الآن واجعل تجربتك مختلفة.`
+    :`${name} — ${q} ${brief||'the product details and quality.'} Discover it today and make your experience stand out.`;
+
+  $('#copy').value=copy;
+  $('#status').textContent=lang==='ar'
+    ?'تم إنشاء تصور نصي تجريبي. لم يتم توليد فيديو فعلي.'
+    :'Demo ad copy created. No actual video was generated.';
+  $('#download').disabled=false;
+};
+
+$('#download').onclick=()=>{
+  const blob=new Blob([$('#copy').value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='admatic-ad-copy.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+</script>
+
+<!-- Salla Embedded SDK initialization -->
+<script>
+(async function initializeAdMaticInsideSalla(){
+
+  // Keep the standalone GitHub Pages preview working.
+  if(window.parent===window)return;
+
+  const VERIFY_SESSION_URL=
+    "https://nincaaxgnnpdohiutath.supabase.co/functions/v1/verify-salla-session";
+
+  const setStatus=message=>{
+    const status=document.getElementById("status");
+    if(status)status.textContent=message;
+  };
+
+  let embedded;
+
+  try{
+    if(!window.Salla||!window.Salla.embedded){
+      throw new Error("Salla Embedded SDK did not load.");
+    }
+
+    embedded=window.Salla.embedded;
+
+    // Initialize the communication bridge.
+    await embedded.init({debug:true});
+
+    // Get the temporary Salla session token.
+    const token=embedded.auth.getToken();
+
+    if(!token){
+      throw new Error("No Salla session token was provided.");
+    }
+
+    // Prevent requests to an unconfigured endpoint.
+    if(VERIFY_SESSION_URL.includes("YOUR_PROJECT_REF")){
+      throw new Error("Supabase project reference is not configured.");
+    }
+
+    // Verify the session on the backend.
+    const response=await fetch(VERIFY_SESSION_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({token})
+    });
+
+    const result=await response.json().catch(()=>({}));
+
+    if(!response.ok||result.ok!==true||!result.merchant_id){
+      throw new Error(result.error||"Salla session verification failed.");
+    }
+
+    // Keep non-secret merchant information in memory only.
+    window.admaticSallaSession={
+      merchantId:result.merchant_id,
+      userId:result.user_id||null
+    };
+
+    // Set the native Salla page title.
+    embedded.page.setTitle("AdMatic AI");
+
+    // Signal readiness only after backend verification.
+    embedded.ready();
+
+    setStatus("تم الاتصال بمتجر سلة بنجاح.");
+    console.info("AdMatic AI: Salla session verified.");
+
+  }catch(error){
+    console.error("AdMatic AI Salla initialization failed:",error);
+
+    setStatus(
+      "تعذر الاتصال بسلة: "+
+      (error&&error.message?error.message:"خطأ غير معروف")
+    );
+
+    if(embedded&&typeof embedded.destroy==="function"){
+      try{
+        embedded.destroy();
+      }catch(cleanupError){
+        console.error("Salla SDK cleanup failed:",cleanupError);
+      }
+    }
+  }
+
+})();
+</script>
+
+</body>
+</html>
