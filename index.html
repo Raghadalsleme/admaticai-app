@@ -328,11 +328,11 @@ $('#download').onclick=()=>{
   let embedded;
 
   try{
-    if(!window.Salla||!window.Salla.embedded){
+    if(!window.salla||!window.salla.embedded){
       throw new Error("Salla Embedded SDK did not load.");
     }
 
-    embedded=window.Salla.embedded;
+    embedded=window.salla.embedded;
 
     // Initialize the communication bridge.
     await embedded.init({debug:true});
