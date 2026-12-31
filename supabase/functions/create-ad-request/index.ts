@@ -48,11 +48,35 @@ Deno.serve(async req => {
     const ext = starts(255,216,255)?"jpeg":starts(137,80,78,71,13,10,26,10)?"png":
       starts(82,73,70,70) && String.fromCharCode(...bytes.slice(8))==="WEBP"?"webp":"";
     if (!ext || image.type!=="image/"+ext) return reply(400,"IMAGE");
-    const previous = () => db.from("ad_requests").select("id")
+    async function confirmSaved(status:number, row:{id:string; notified_at?:string|null}) {
+      const key = Deno.env.get("RESEND_API_KEY")?.trim();
+      const to = Deno.env.get("ADMIN_EMAIL")?.trim();
+      if (!row.notified_at && key && to) {
+        try {
+          const res = await fetch("https://api.resend.com/emails", {
+            method:"POST", signal:AbortSignal.timeout(5000),
+            headers:{"Content-Type":"application/json", Authorization:"Bearer "+key,
+              "Idempotency-Key":"ad-request/"+row.id},
+            body:JSON.stringify({
+              from:Deno.env.get("RESEND_FROM") || "AdMatic AI <onboarding@resend.dev>",
+              to:[to], subject:"AdMatic AI | طلب إعلان جديد " + row.id.slice(0,8),
+              text:"وصلك طلب إعلان جديد.\nرقم الطلب: "+row.id+"\nافتحي جدول ad_requests في Supabase للاطلاع على التفاصيل."
+            })
+          });
+          if (res.ok && (await res.json()).id) {
+            const update = await db.from("ad_requests").update({notified_at:new Date().toISOString()})
+              .eq("id",row.id).eq("store_id",store!.id).is("notified_at",null);
+            if (update.error) console.error("NOTIFICATION_MARK_FAILED");
+          } else console.error("NOTIFICATION_REJECTED",res.status);
+        } catch { console.error("NOTIFICATION_UNCONFIRMED"); }
+      }
+      return reply(status,"SAVED",row.id);
+    }
+    const previous = () => db.from("ad_requests").select("id,notified_at")
       .eq("store_id",store.id).eq("request_key",request_key).maybeSingle();
     const prior = await previous();
     if (prior.error) return reply(500,"READ");
-    if (prior.data) return reply(200,"SAVED",prior.data.id);
+    if (prior.data) return confirmSaved(200,prior.data);
     const bucket = db.storage.from("product-images");
     const id = crypto.randomUUID();
     const image_path = store.id+"/"+id+"."+ext;
@@ -61,11 +85,11 @@ Deno.serve(async req => {
     const saved = await db.from("ad_requests").insert({
       id,store_id:store.id,request_key,image_path,quality,voice_language,voice_dialect,brief
     });
-    if (!saved.error) return reply(201,"SAVED",id);
+    if (!saved.error) return confirmSaved(201,{id});
     const retry = await previous();
     if (!retry.error && retry.data?.id !== id && (saved.status<500 && saved.status>=400))
       await bucket.remove([image_path]);
-    return retry.data ? reply(200,"SAVED",retry.data.id) : reply(500,"SAVE");
+    return retry.data ? confirmSaved(200,retry.data) : reply(500,"SAVE");
   } catch {
     return reply(500,"REQUEST");
   }
