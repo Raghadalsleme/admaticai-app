@@ -1,3 +1,13 @@
+import { AwsClient } from "npm:aws4fetch@1.0.20";
+function media(key:string){
+  const get=(n:string)=>Deno.env.get("R2_"+n)?.trim();
+  const account=get("ACCOUNT_ID"), bucket=get("BUCKET_NAME");
+  const accessKeyId=get("ACCESS_KEY_ID"),secretAccessKey=get("SECRET_ACCESS_KEY");
+  if(!account || !/^[a-f0-9]{32}$/i.test(account) || bucket!=="admaticai-media" || !accessKeyId || !secretAccessKey) throw Error("R2_CONFIG");
+  const client=new AwsClient({accessKeyId,secretAccessKey,service:"s3",region:"auto",retries:1});
+  const path="https://"+account+".r2.cloudflarestorage.com/"+bucket+"/"+key.split("/").map(encodeURIComponent).join("/");
+  return {client,path};
+}
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const origin = "https://raghadalsleme.github.io";
@@ -64,13 +74,25 @@ Deno.serve(async req=>{
     if(!row)return fail("NOT_FOUND",404);
     const folder=row.store_id+"/"+id;
     const videos=db.storage.from("ad-videos");
+    const download=async(key:string,seconds:number)=>{
+      const {client,path}=media(key);
+      const signed=await client.sign(path+"?X-Amz-Expires="+seconds,{method:"GET",aws:{signQuery:true}});
+      return send({url:signed.url});
+    };
     if(action==="download" || action==="video"){
+      if(row.status==="completed" && row.video_path?.startsWith("r2:videos/"+folder+"/")){
+        const file=row.video_path.split("/").pop();
+        if(!file?.endsWith(".mp4") || !uuid.test(file.slice(0,-4)))return fail("VIDEO_PATH");
+        return await download("videos/"+folder+"/"+file,600);
+      }
       if(row.status!=="completed" || !row.video_path?.startsWith(folder+"/"))return fail("NOT_READY",409);
       const link=await videos.createSignedUrl(row.video_path,600,{download:"AdMatic-"+id+".mp4"});
       return link.data?send({url:link.data.signedUrl}):fail("VIDEO",500);
     }
     if(store) return fail("DENIED",403);
     if(action==="image"){
+      if(["jpeg","png","webp"].some(ext=>row.image_path==="r2:images/"+folder+"."+ext))
+        return await download(row.image_path.slice(3),300);
       if(!["jpeg","png","webp"].some(ext=>row.image_path===folder+"."+ext))return fail("IMAGE_PATH");
       const link=await db.storage.from("product-images").createSignedUrl(row.image_path,300,{download:true});
       return link.data?send({url:link.data.signedUrl}):fail("IMAGE",500);
@@ -82,17 +104,21 @@ Deno.serve(async req=>{
     if(row.status!=="in_progress")return fail("STATUS",409);
     if(action==="prepare"){
       const file=crypto.randomUUID();
-      const sign=await videos.createSignedUploadUrl(folder+"/"+file+".mp4");
-      return sign.data?send({url:sign.data.signedUrl,file}):fail("UPLOAD",500);
+      const {client,path}=media("videos/"+folder+"/"+file+".mp4");
+      const sign=await client.sign(path+"?X-Amz-Expires=600",{method:"PUT",
+        headers:{"Content-Type":"video/mp4","If-None-Match":"*","Content-Disposition":'attachment; filename="AdMatic-'+id+'.mp4"'},
+        aws:{signQuery:true,allHeaders:true}});
+      return send({url:sign.url,file,r2:true});
     }
     if(action==="finish" && typeof body.file==="string" && uuid.test(body.file)){
       const name=body.file+".mp4";
-      const files=await videos.list(folder,{search:name});
-      const item=files.data?.find(x=>x.name===name);
-      if(!item || item.metadata?.mimetype!=="video/mp4" || !(item.metadata.size>0 && item.metadata.size<=50*1024*1024))return fail("INVALID_FILE");
-      const saved=await table().update({video_path:folder+"/"+name,status:"completed"}).eq("id",id).eq("status","in_progress").select("id").single();
+      const {client,path}=media("videos/"+folder+"/"+name);
+      const info=await client.fetch(path,{method:"HEAD"});
+      const size=Number(info.headers.get("content-length"));
+      if(!info.ok || info.headers.get("content-type")!=="video/mp4" || !(size>0 && size<=52428800))return fail("INVALID_FILE");
+      const saved=await table().update({video_path:"r2:videos/"+folder+"/"+name,status:"completed"}).eq("id",id).eq("status","in_progress").select("id").single();
       return saved.data?send({ok:true}):fail("STATUS",409);
     }
     return fail("ACTION");
-  }catch{return fail("REQUEST",500)}
+  }catch(e){return fail(e instanceof Error && e.message==="R2_CONFIG"?"R2_CONFIG":"REQUEST",500)}
 });
