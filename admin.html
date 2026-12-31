@@ -37,7 +37,7 @@ btn('رفع وتسليم الفيديو',async()=>{
 const v=f.files[0];if(!v||v.type!=='video/mp4'||v.size>52428800||await v.slice(4,8).text()!=='ftyp')throw Error('اختاري MP4 حتى 50 ميجابايت');
 if(!confirm('تسليم '+v.name+' للطلب '+x.id+'؟'))return;
 try{progress.textContent='جارٍ رفع الفيديو…';const sign=await api('prepare',{id:x.id});
-const result=await fetch(sign.url,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:v,signal:AbortSignal.timeout(300000)});
+const result=await fetch(sign.url,{method:'PUT',headers:{'Content-Type':'video/mp4',...(sign.r2?{'If-None-Match':'*','Content-Disposition':'attachment; filename="AdMatic-'+x.id+'.mp4"'}:{})},body:v,signal:AbortSignal.timeout(300000)});
 if(!result.ok)throw Error('رفع الفيديو '+result.status);
 progress.textContent='جارٍ تأكيد التسليم…';await api('finish',{id:x.id,file:sign.file});await list()
 }finally{progress.textContent=''}
