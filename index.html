@@ -13,7 +13,7 @@ function setAdmaticTheme(light){
 try { setAdmaticTheme(localStorage.getItem('admatic.theme')==='light') }
 catch { setAdmaticTheme(false) }
 </script>
-<meta name="description" content="AdMatic AI — حوّل صور منتجاتك إلى أفكار إعلانية وفيديوهات بالذكاء الاصطناعي.">
+<meta name="description" content="AdMatic AI — حول صور منتجاتك إلى أفكار إعلانية وفيديوهات بالذكاء الاصطناعي.">
 <title>AdMatic AI — AI Video Ads</title>
 
 <!-- Salla Embedded SDK -->
@@ -89,7 +89,7 @@ textarea{min-height:105px;resize:vertical}
 .guide p{margin:5px 0;color:var(--muted)}
 .guide details{border-top:1px solid var(--line);padding:13px 0}
 summary{cursor:pointer;font-weight:650}
-.review,#outside{background:var(--panel2);border-inline-start:3px solid var(--gold);padding:14px 18px;border-radius:12px;margin:16px 0}
+.review{background:var(--panel2);border-inline-start:3px solid var(--gold);padding:14px 18px;border-radius:12px;margin:16px 0}
 .review strong{color:var(--mint)}
 .voiceOff>select,.voiceOff>.label{display:none}
 .status{overflow-wrap:anywhere;margin-bottom:10px}
@@ -123,7 +123,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 </script>
 
 <h1 class="section-title" data-ar="أنشئ إعلانك" data-en="Create your ad">أنشئ إعلانك</h1>
-<div class="intro"><span data-ar="أرسل تفاصيل منتجك، وفريقنا يجهّز لك فيديو إعلاني تستلمه هنا داخل سلة." data-en="Send your product details. Our team will prepare your video ad and deliver it here in Salla.">أرسل تفاصيل منتجك، وفريقنا يجهّز لك فيديو إعلاني تستلمه هنا داخل سلة.</span></div>
+<div class="intro"><span data-ar="أرسل تفاصيل منتجك وفريقنا يجهز لك فيديو إعلاني تستلمه هنا داخل سلة." data-en="Send your product details. Our team will prepare your video ad and deliver it here in Salla.">أرسل تفاصيل منتجك وفريقنا يجهز لك فيديو إعلاني تستلمه هنا داخل سلة.</span></div>
 
 <section class="grid">
 <div class="card">
@@ -134,7 +134,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 <div id="uploadPrompt">
 <div class="ico">＋</div>
 <b data-ar="ارفع صورة المنتج" data-en="Upload product image">ارفع صورة المنتج</b>
-<div class="label" data-ar="JPG أو PNG أو WebP حتى ٥ ميجابايت" data-en="JPG, PNG or WebP up to 5 MB">JPG أو PNG أو WebP حتى ٥ ميجابايت</div>
+<div class="label" data-ar="JPG أو PNG أو WebP حتى ٥ ميجابايت" data-en="JPG / PNG or WebP up to 5 MB">JPG أو PNG أو WebP حتى ٥ ميجابايت</div>
 </div>
 <img id="imagePreview" class="hidden" alt="Product preview">
 </label>
@@ -177,7 +177,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 <div id="scriptBox" hidden>
 <div class="formgroup"><label class="label" for="voiceScript" data-ar="نص التعليق الصوتي (اختياري)" data-en="Voiceover script (optional)">نص التعليق الصوتي (اختياري)</label>
 <textarea id="voiceScript" maxlength="3000" placeholder="اكتب النص كما تريد سماعه / Write the words to be spoken"></textarea>
-<small data-ar="إذا تركته فارغًا، نصيغ النص من وصفك ويُخصم رصيد صوت واحد." data-en="Leave blank for us to write it from your brief. One voice credit still applies.">إذا تركته فارغًا، نصيغ النص من وصفك ويُخصم رصيد صوت واحد.</small></div></div>
+<small data-ar="إذا تركته فارغًا نصيغ النص من وصفك ويُخصم رصيد صوت واحد." data-en="Leave blank for us to write it from your brief. One voice credit still applies.">إذا تركته فارغًا نصيغ النص من وصفك ويُخصم رصيد صوت واحد.</small></div></div>
 <div class="formgroup">
 <label for="brief" class="label" data-ar="وصف الإعلان أو نقاط البيع" data-en="Ad brief or selling points">وصف الإعلان أو نقاط البيع</label>
 <textarea id="brief" required maxlength="3000" placeholder="ما الذي يميز المنتج؟ من الجمهور المستهدف؟ / What makes it special?"></textarea><small id="length"></small>
@@ -187,23 +187,23 @@ document.getElementById('themeSwitch').onclick=()=>{
 <div id="cost" aria-live="polite"></div><small id="remaining" aria-live="polite"></small>
 </div>
 <div class="status" id="status" aria-live="polite"></div>
-<div id="outside" hidden><span data-ar="لإرسال الطلب ومتابعته، افتح AdMatic AI من «تطبيقاتي» في لوحة تحكم متجرك في سلة." data-en="To submit and track requests, open AdMatic AI from My Apps in your Salla dashboard.">لإرسال الطلب ومتابعته، افتح AdMatic AI من «تطبيقاتي» في لوحة تحكم متجرك في سلة.</span></div>
+
 </div>
 <aside class="card guide">
 <h2 data-ar="كيف تستلم إعلانك؟" data-en="How it works">كيف تستلم إعلانك؟</h2>
-<ol><li><strong data-ar="ارفع صورة المنتج" data-en="Upload a product photo">ارفع صورة المنتج</strong><p data-ar="اختر صورة واضحة، واكتب أهم ميزة للمنتج والجمهور المستهدف." data-en="Choose a clear photo. Tell us the key benefit and who the ad is for.">اختر صورة واضحة، واكتب أهم ميزة تبي تبرزها والجمهور اللي تستهدفه.</p></li>
-<li><strong data-ar="حدّد أسلوب الإعلان" data-en="Choose your style">حدّد أسلوب الإعلان</strong><p data-ar="اختر قياسي أو سينمائي، وأضف تعليقًا صوتيًا إذا رغبت. راجع الخصم من رصيدك قبل الإرسال." data-en="Choose Standard or Cinematic and optional voiceover. Check the credit cost before sending.">اختر قياسي أو سينمائي، وأضف تعليقًا صوتيًا إذا رغبت. راجع الخصم من رصيدك قبل الإرسال.</p></li>
-<li><strong data-ar="تابع طلبك داخل سلة" data-en="Track your request in Salla">تابع طلبك داخل سلة</strong><p data-ar="بعد الإرسال يدخل طلبك قائمة الانتظار. يبدأ فريقنا بإعداد الفيديو باستخدام الذكاء الاصطناعي وتتغير الحالة إلى «قيد التنفيذ»." data-en="Your request enters the queue. When our team starts producing your video using AI, the status changes to In progress.">بعد الإرسال يدخل طلبك قائمة الانتظار. يبدأ فريقنا بإعداد الفيديو باستخدام الذكاء الاصطناعي وتتغير الحالة إلى «قيد التنفيذ».</p></li>
-<li><strong data-ar="حمّل الفيديو" data-en="Download your video">حمّل الفيديو</strong><p data-ar="افتح «طلباتي والفيديوهات». عند ظهور «مكتمل»، اضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو»." data-en="When marked Completed, open My requests and videos, select Get video link, then Download video.">عند ظهور «مكتمل»، افتح «طلباتي والفيديوهات» واضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو».</p></li></ol>
+<ol><li><strong data-ar="ارفع صورة المنتج" data-en="Upload a product photo">ارفع صورة المنتج</strong><p data-ar="اختر صورة واضحة واكتب أهم ميزة للمنتج والجمهور المستهدف." data-en="Choose a clear photo. Tell us the key benefit and who the ad is for.">اختر صورة واضحة واكتب أهم ميزة تبي تبرزها والجمهور اللي تستهدفه.</p></li>
+<li><strong data-ar="حدد أسلوب الإعلان" data-en="Choose your style">حدد أسلوب الإعلان</strong><p data-ar="اختر قياسي أو سينمائي وأضف تعليقًا صوتيًا إذا رغبت. راجع الخصم من رصيدك قبل الإرسال." data-en="Choose Standard or Cinematic and optional voiceover. Check the credit cost before sending.">اختر قياسي أو سينمائي وأضف تعليقًا صوتيًا إذا رغبت. راجع الخصم من رصيدك قبل الإرسال.</p></li>
+<li><strong data-ar="تابع طلبك داخل سلة" data-en="Track your request in Salla">تابع طلبك داخل سلة</strong><p data-ar="بعد الإرسال يدخل طلبك قائمة الانتظار. يبدأ فريقنا بإعداد الفيديو باستخدام الذكاء الاصطناعي وتتغير الحالة إلى «قيد التنفيذ»." data-en="Your request enters the queue. When our team starts producing your video using AI the status changes to In progress.">بعد الإرسال يدخل طلبك قائمة الانتظار. يبدأ فريقنا بإعداد الفيديو باستخدام الذكاء الاصطناعي وتتغير الحالة إلى «قيد التنفيذ».</p></li>
+<li><strong data-ar="حمل الفيديو" data-en="Download your video">حمل الفيديو</strong><p data-ar="افتح «طلباتي والفيديوهات». عند ظهور «مكتمل» اضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو»." data-en="When marked Completed open My requests and videos and select Get video link then Download video.">عند ظهور «مكتمل» افتح «طلباتي والفيديوهات» واضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو».</p></li></ol>
 <details><summary data-ar="ماذا لو انتهت صلاحية الرابط؟" data-en="What if the link expires?">ماذا لو انتهت صلاحية الرابط؟</summary>
-<p data-ar="رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهّز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد." data-en="Download links last 10 minutes. Generate a fresh link from the same request without submitting another order.">رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهّز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد.</p></details>
+<p data-ar="رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد." data-en="Download links last 10 minutes. Generate a fresh link from the same request without submitting another order.">رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد.</p></details>
 <details><summary data-ar="كيف يُحسب الرصيد؟" data-en="How do credits work?">كيف يُحسب الرصيد؟</summary>
-<p data-ar="كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة، ويبقى رصيد الصوت كما هو عند إلغائه قبل الإرسال." data-en="Each order uses one video of the selected type from your total. Voiceover uses one separate voice credit only when enabled.">كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة عند تفعيله فقط.</p></details>
+<p data-ar="كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة ويبقى رصيد الصوت كما هو عند إلغائه قبل الإرسال." data-en="Each order uses one video of the selected type from your total. Voiceover uses one separate voice credit only when enabled.">كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة عند تفعيله فقط.</p></details>
 <details><summary data-ar="أمثلة لطلبات افتراضية" data-en="Sample briefs">أمثلة لطلبات افتراضية</summary>
-<p data-ar="عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للّحظات اللي تبقى، عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد." data-en="Perfume · Cinematic with voice — Close up of the bottle at sunset. Script “Rose, for moments that last.” Uses one cinematic video and one voiceover.">عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للّحظات اللي تبقى، عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد.</p>
-<p data-ar="قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط." data-en="Coffee · Standard without voice — Show the grind, then a slow pour. End on the package. Uses one standard video only.">قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط.</p></details>
+<p data-ar="عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للحظات اللي تبقى عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد." data-en="Perfume · Cinematic with voice — Close up of the bottle at sunset. Script “Rose for moments that last.” Uses one cinematic video and one voiceover.">عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للحظات اللي تبقى عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد.</p>
+<p data-ar="قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط." data-en="Coffee · Standard without voice — Show the grind then a slow pour. End on the package. Uses one standard video only.">قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط.</p></details>
 <details><summary data-ar="كيف أكتب وصفًا واضحًا؟" data-en="What should I include in my brief?">كيف أكتب وصفًا واضحًا؟</summary>
-<p data-ar="مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة، وركّز على التغليف. اختم بعبارة «اطلبه الآن»." data-en="Example — A rose perfume for gifting. Show the bottle in warm light, highlight the packaging and end with “Order now”.">مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة، وركّز على التغليف. اختم بعبارة «اطلبه الآن».</p></details>
+<p data-ar="مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة وركز على التغليف. اختم بعبارة «اطلبه الآن»." data-en="Example — A rose perfume for gifting. Show the bottle in warm light and highlight the packaging and end with “Order now”.">مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة وركز على التغليف. اختم بعبارة «اطلبه الآن».</p></details>
 </aside>
 </section>
 <footer class="foot">© <span id="year"></span> AdMatic AI</footer>
@@ -278,8 +278,8 @@ updateDetails();
 <script>
 (async function initializeAdMaticInsideSalla() {
   if (window.parent === window) {
-    $('#outside').hidden=false;
-    $('.intro').after($('#outside'));
+
+
     return;
   }
 
@@ -447,7 +447,7 @@ updateDetails();
       reload.textContent=t('تحديث','Refresh');reload.disabled=busy||loading;
       const available=b && b.total>0 && (quality==='cinematic'?b.cinematic>0:b.total>b.cinematic) && (!vo.checked||b.voice>0);
       $('#remaining').textContent=available&&!loading&&!failed?t('المتبقي بعد الطلب · ','After order · ')+(b.total-1)+t(' فيديو · ',' videos · ')+(b.voice-Number(vo.checked))+t(' تعليق صوتي',' voiceovers'):'';
-      meter.textContent=loading?t('جارٍ جلب الرصيد…','Loading balance…'):failed?t('تعذّر جلب الرصيد. حاول التحديث.','Balance unavailable. Refresh to retry.'):!b?t('لا يوجد اشتراك ساري.','No active subscription.'):
+      meter.textContent=loading?t('جارٍ جلب الرصيد…','Loading balance…'):failed?t('تعذر جلب الرصيد. حاول التحديث.','Balance unavailable. Refresh to retry.'):!b?t('لا يوجد اشتراك ساري.','No active subscription.'):
         t('المتبقي من الباقة · قياسي ','Remaining · Standard ')+(b.total-b.cinematic)+t(' · سينمائي ',' · Cinematic ')+b.cinematic+t(' · صوت ',' · Voice ')+b.voice+t(' · حتى ',' · Until ')+new Date(b.ends_at).toLocaleDateString(ar?'ar-SA-u-ca-gregory':'en-GB')+
         (available?'':t(' — الرصيد لا يكفي للخيارات الحالية.',' — Insufficient balance for these options.'));
       send.disabled=busy||done||loading||!available;
@@ -488,7 +488,7 @@ updateDetails();
       const say=(ar,en)=>note.textContent=lang==='ar'?ar:en;
       if(!image || image.size>5242880 || !['image/png','image/jpeg','image/webp'].includes(image.type))
         return say('اختر صورة JPG أو PNG أو WebP حتى ٥ ميجابايت.','Select a JPG, PNG or WebP up to 5 MB.');
-      if(!brief || text.length>3000)return say('أضف وصفًا، بحد أقصى ٣٠٠٠ حرف شاملة الاسم والنص والعناوين.','Add a brief. Maximum 3000 characters including name, script and headings.');
+      if(!brief || text.length>3000)return say('أضف وصفًا بحد أقصى ٣٠٠٠ حرف شاملة الاسم والنص والعناوين.','Add a brief. Maximum 3000 characters including name, script and headings.');
       const current=key;
       busy=send.disabled=true;reload.disabled=true;
       const controls=[...document.querySelectorAll('#productName,#voiceScript,#brief,#voiceLang,#withVoice,#accent,#imageInput,[data-quality]')];
@@ -504,12 +504,12 @@ updateDetails();
         const out=await r.json().catch(()=>({}));
         if(!r.ok || out.code!=='SAVED' || !out.id){
           const code=String(out.code||r.status).slice(0,20);
-          return say('تعذّر تأكيد الطلب · '+code,'Could not confirm request · '+code);
+          return say('تعذر تأكيد الطلب · '+code,'Could not confirm request · '+code);
         }
         done=true; track.hidden=false; if(orders.open)historyPage();
         say('تم استلام طلبك. تابع حالته في «طلباتي والفيديوهات». رقم الطلب '+out.id,'Request received. Track it in My requests and videos. ID '+out.id);
       }catch{
-        say('تعذّر تأكيد الحفظ. أعد المحاولة دون تعديل البيانات.','Could not confirm. Retry without editing the form.');
+        say('تعذر تأكيد الحفظ. أعد المحاولة دون تعديل البيانات.','Could not confirm. Retry without editing the form.');
       }finally{
         controls.forEach(x=>x.disabled=false);
         busy=false;
@@ -560,14 +560,14 @@ updateDetails();
                 const a=add(links,'a','تنزيل الفيديو · صالح ١٠ دقائق','Download video · valid for 10 minutes');
                 a.href=file.url;a.target='_blank';a.rel='noopener noreferrer';a.style.color='var(--mint)';
                 setTimeout(()=>a.remove(),600000)
-              }catch{add(links,'p','تعذّر تجهيز الرابط. أعد فتح التطبيق.','Could not load link. Reopen the app.')}
+              }catch{add(links,'p','تعذر تجهيز الرابط. أعد فتح التطبيق.','Could not load link. Reopen the app.')}
               finally{get.disabled=false}
             })
           }
         }
         if(page)button(area,'السابق','Previous',()=>historyPage(page-1));
         if((page+1)*15<d.count)button(area,'التالي','Next',()=>historyPage(page+1));
-      }catch{if(n!==seq)return;area.replaceChildren();add(area,'p','تعذّر تحميل الطلبات. أعد فتح التطبيق أو حاول لاحقًا.','Unable to load orders. Reopen the app or try later.')}
+      }catch{if(n!==seq)return;area.replaceChildren();add(area,'p','تعذر تحميل الطلبات. أعد فتح التطبيق أو حاول لاحقًا.','Unable to load orders. Reopen the app or try later.')}
     }
     orders.ontoggle=()=>{if(orders.open)historyPage()};
     document.querySelector('header.top').after(orders);
@@ -588,7 +588,7 @@ updateDetails();
       error: message
     });
 
-    show("تعذّر الاتصال بمتجرك. افتح التطبيق مجددًا من لوحة سلة، وإذا استمرت المشكلة تواصل مع الدعم.");
+    show("تعذر الاتصال بمتجرك. افتح التطبيق مجددًا من لوحة سلة وإذا استمرت المشكلة تواصل مع الدعم.");
 
     // Temporary diagnostic behavior:
     // If the SDK bridge initialized, dismiss Salla's loading overlay so
