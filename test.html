@@ -18,10 +18,12 @@ b{color:#6934c5}h1{font-size:22px}small{color:#655e75}
 const result = document.getElementById('result');
 const show = text => result.textContent = text;
 if (window.self === window.top) {
-  show('صفحة الاختبار منشورة. افتحي التطبيق من داخل لوحة سلة لاختبار الاتصال.');
+  show('صفحة الاختبار ٢ منشورة. افتحي التطبيق من داخل لوحة سلة لاختبار الاتصال.');
 } else {
+  // Salla SDK 0.2.7 UMD reads this build flag when validating the parent origin.
+  window.process ??= Object.freeze({env: Object.freeze({NODE_ENV: 'production'})});
   const script = document.createElement('script');
-  script.src = 'https://unpkg.com/@salla.sa/embedded-sdk/dist/umd/index.js';
+  script.src = 'https://unpkg.com/@salla.sa/embedded-sdk@0.2.7/dist/umd/index.js';
   let timer = setTimeout(() => show('تأخر تحميل مكتبة سلة.'), 6000);
   script.onerror = () => { clearTimeout(timer); show('تعذر تحميل مكتبة سلة.'); };
   script.onload = async () => {
