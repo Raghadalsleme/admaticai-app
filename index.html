@@ -491,7 +491,7 @@ $('#download').onclick=()=>{
           const code=String(out.code||r.status).slice(0,20);
           return say('تعذّر تأكيد الطلب · '+code,'Could not confirm request · '+code);
         }
-        done=true;
+        done=true; if(orders.open)historyPage();
         say('تم حفظ الطلب رقم '+out.id+' · قيد الانتظار','Request saved · Pending · '+out.id);
       }catch{
         say('تعذّر تأكيد الحفظ. أعيدي المحاولة دون تعديل البيانات.','Could not confirm. Retry without editing the form.');
@@ -503,6 +503,59 @@ $('#download').onclick=()=>{
     };
     $('#voiceLang').onchange=()=>$('#accent').selectedIndex=$('#voiceLang').value==='en'?3:0;
     $('#accent').onchange=()=>$('#voiceLang').value=$('#accent').selectedIndex===3?'en':'ar';
+    const orders=document.createElement("details");
+    orders.style.cssText="background:#211934;padding:16px;border-radius:16px;border:1px solid #574270;margin-bottom:20px;overflow-wrap:anywhere";
+    const add=(parent,tag,ar,en)=>{
+      const el=document.createElement(tag);
+      if(en){el.dataset.ar=ar;el.dataset.en=en}
+      el.textContent=(lang==="en"&&en)?en:(ar||"");
+      parent.append(el);return el;
+    };
+    const summary=add(orders,'summary','طلباتي والفيديوهات','My requests and videos');
+    summary.style.cursor='pointer';
+    const area=add(orders,'div');
+    const button=(p,ar,en,click)=>{const b=add(p,'button',ar,en);b.className='pill';b.style.margin='6px';b.onclick=click;return b};
+    const orderApi=async(action,other)=>{
+      const r=await fetch(VERIFY_SESSION_URL.replace("verify-salla-session","ad-orders"),{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:embedded.auth.getToken(),...other}),signal:AbortSignal.timeout(20000)
+      });
+      if(!r.ok)throw Error();return r.json()
+    };
+    let seq=0;
+    async function historyPage(page=0){
+      const n=++seq;
+      area.replaceChildren();add(area,'p','جارٍ التحميل…','Loading…');
+      try{
+        const d=await orderApi("mine",{page});if(n!==seq)return;
+        area.replaceChildren();
+        button(area,'تحديث','Refresh',()=>historyPage(page));
+        if(!d.rows.length)add(area,'p','لا توجد طلبات','No requests');
+        for(const x of d.rows){
+          const row=add(area,'article');row.style.cssText="border-top:1px solid #54446d;padding:14px 0";
+          const states={pending:['قيد الانتظار','Pending'],in_progress:['قيد التنفيذ','In progress'],completed:['مكتمل','Completed'],cancelled:['ملغى','Cancelled']};
+          add(row,'b',...states[x.status]).style.color='#8ce8d1';
+          add(row,'p',x.brief);
+          add(row,'small',x.id+' · '+x.quality+' · '+new Date(x.created_at).toLocaleDateString());
+          if(x.status==='completed'){
+            const links=add(row,'div');
+            const get=button(row,'تجهيز رابط الفيديو','Get video link',async()=>{
+              get.disabled=true;links.replaceChildren();
+              try{
+                const file=await orderApi('download',{id:x.id});
+                const a=add(links,'a','تنزيل الفيديو · صالح ١٠ دقائق','Download video · valid for 10 minutes');
+                a.href=file.url;a.target='_blank';a.rel='noopener noreferrer';a.style.color='#94eedc';
+                setTimeout(()=>a.remove(),600000)
+              }catch{add(links,'p','تعذّر تجهيز الرابط. أعيدي فتح التطبيق.','Could not load link. Reopen the app.')}
+              finally{get.disabled=false}
+            })
+          }
+        }
+        if(page)button(area,'السابق','Previous',()=>historyPage(page-1));
+        if((page+1)*15<d.count)button(area,'التالي','Next',()=>historyPage(page+1));
+      }catch{if(n!==seq)return;area.replaceChildren();add(area,'p','تعذّر تحميل الطلبات. أعيدي فتح التطبيق أو حاولي لاحقًا.','Unable to load orders. Reopen the app or try later.')}
+    }
+    orders.ontoggle=()=>{if(orders.open)historyPage()};
+    document.querySelector('header.top').after(orders);
     stage = "ready";
     for (const el of appElements) el.inert = false;
     panel.textContent = "تم التحقق من جلسة المتجر بنجاح";
