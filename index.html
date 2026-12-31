@@ -87,7 +87,7 @@ textarea{min-height:105px;resize:vertical}
 </div>
 <div class="top-actions">
 <button class="pill" id="langBtn">English</button>
-<span class="pill" id="planPill">Starter · 5 videos</span>
+<span class="pill" id="planPill">باقة تجريبية · Demo</span>
 </div>
 </header>
 
@@ -444,6 +444,65 @@ $('#download').onclick=()=>{
       readySignalled = true;
     }
 
+    const send = document.createElement('button');
+    send.className='btn';
+    send.id='sendRequest';
+    send.style.cssText='width:100%;margin-top:12px';
+    send.dataset.ar='إرسال طلب إعلان';
+    send.dataset.en='Submit ad request';
+    send.textContent=send.dataset[lang];
+    const note=document.createElement('div');
+    note.className='status';
+    note.setAttribute('role','status');
+    $('#status').after(send,note);
+    let key=crypto.randomUUID(), busy=false, done=false;
+    function changed(){
+      key=crypto.randomUUID();
+      done=false;
+      send.disabled=busy;
+      note.textContent='';
+    }
+    for(const el of document.querySelectorAll('#productName,#imageInput,#brief,#voiceLang,#accent,[data-quality]')){
+      el.addEventListener(el.dataset.quality?'click':'input',changed);
+    }
+    send.onclick=async()=>{
+      if(busy || done)return;
+      const image=$('#imageInput').files[0];
+      const brief=$('#brief').value.trim();
+      const text=[$('#productName').value.trim(),brief].filter(Boolean).join('\n');
+      const say=(ar,en)=>note.textContent=lang==='ar'?ar:en;
+      if(!image || image.size>5242880 || !['image/png','image/jpeg','image/webp'].includes(image.type))
+        return say('اختاري صورة JPG أو PNG أو WebP حتى ٥ ميجابايت.','Select a JPG, PNG or WebP up to 5 MB.');
+      if(!brief || text.length>3000)return say('أضيفي وصفًا، بحد أقصى ٣٠٠٠ حرف مع اسم المنتج.','Add a brief. Maximum 3000 characters including product name.');
+      const current=key;
+      busy=send.disabled=true;
+      const controls=[...document.querySelectorAll('#productName,#brief,#voiceLang,#accent,#imageInput,[data-quality]')];
+      controls.forEach(x=>x.disabled=true);
+      say('جارٍ حفظ الطلب…','Saving request…');
+      try{
+        const data=new FormData();
+        const language=$('#voiceLang').value;
+        const accent=$('#accent').value;
+        for(const [k,v] of Object.entries({key:current,token:embedded.auth.getToken(),quality,brief:text,language,accent}))data.append(k,v);
+        data.append('image',image,'product');
+        const r=await fetch(VERIFY_SESSION_URL.replace('verify-salla-session','create-ad-request'),{method:'POST',body:data,signal:AbortSignal.timeout(30000)});
+        const out=await r.json().catch(()=>({}));
+        if(!r.ok || out.code!=='SAVED' || !out.id){
+          const code=String(out.code||r.status).slice(0,20);
+          return say('تعذّر تأكيد الطلب · '+code,'Could not confirm request · '+code);
+        }
+        done=true;
+        say('تم حفظ الطلب رقم '+out.id+' · قيد الانتظار','Request saved · Pending · '+out.id);
+      }catch{
+        say('تعذّر تأكيد الحفظ. أعيدي المحاولة دون تعديل البيانات.','Could not confirm. Retry without editing the form.');
+      }finally{
+        controls.forEach(x=>x.disabled=false);
+        busy=false;
+        send.disabled=done;
+      }
+    };
+    $('#voiceLang').onchange=()=>$('#accent').selectedIndex=$('#voiceLang').value==='en'?3:0;
+    $('#accent').onchange=()=>$('#voiceLang').value=$('#accent').selectedIndex===3?'en':'ar';
     stage = "ready";
     for (const el of appElements) el.inert = false;
     panel.textContent = "تم التحقق من جلسة المتجر بنجاح";
