@@ -1,0 +1,52 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>إدارة الطلبات · AdMatic AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#302052,transparent 60%) #100d1d;color:#faf7ff;min-height:100vh;font:16px/1.75 system-ui}main{max-width:980px;margin:auto;padding:24px 5%}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line{justify-content:space-between}header{padding-bottom:20px;border-bottom:1px solid #ffffff20}b{color:#d9c6ff}strong{background:#8954ef;padding:5px 12px;border-radius:12px;color:white}form,article{background:#201932;border:1px solid #42345d;border-radius:20px;padding:22px;margin:16px 0}form{max-width:410px;margin:10vh auto 0}h1,h2{margin:12px 0}button,input,select,a{font:inherit;color:white;border:1px solid #55476d;background:#19152a;padding:9px 14px;border-radius:12px;max-width:100%}button,a{cursor:pointer}button:hover,a:hover{border-color:#ad88ff}button:disabled{opacity:.55;cursor:wait}.primary,a{background:#7140d8;text-decoration:none}form input,form button{width:100%;margin:5px 0 16px}small,time{color:#c0b4d4}p,code{overflow-wrap:anywhere;white-space:pre-wrap}code{user-select:all;direction:ltr;font-size:13px;color:#cbb7ff}em{font-style:normal;background:#71e3cd19;color:#99f0df;padding:3px 12px;border-radius:25px}#msg{color:#ffd49a}#search{flex:1;min-width:170px}[hidden]{display:none}
+</style>
+<main><header><b dir="ltr"><strong>A</strong> AdMatic AI</b><span>إدارة الإعلانات</span><button hidden id="exit">خروج</button></header>
+<form id="login"><h2>دخول الإدارة</h2><label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required dir="ltr"></label><label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" required dir="ltr"></label><button class="primary">دخول</button></form>
+<div id="msg" role="status"></div>
+<section hidden id="panel"><h1>طلبات الإعلانات</h1><nav><input id="search" placeholder="رقم الطلب الكامل من الإيميل"><select id="filter"><option value="">كل الحالات</option><option value="pending">قيد الانتظار</option><option value="in_progress">قيد التنفيذ</option><option value="completed">مكتمل</option><option value="cancelled">ملغى</option></select><button id="refresh">عرض وتحديث</button></nav>
+<div id="rows"></div><nav><button id="prev">السابق</button><span id="total"></span><button id="next">التالي</button></nav></section></main>
+<script>
+if(self!==top){document.body.replaceChildren();throw Error('Standalone only')}
+const $=id=>document.getElementById(id), labels={pending:'قيد الانتظار',in_progress:'قيد التنفيذ',completed:'مكتمل',cancelled:'ملغى'};
+let jwt='',page=0,busy=false;
+function logout(){jwt='';page=0;$('login').hidden=false;$('exit').hidden=$('panel').hidden=true;$('rows').replaceChildren();$('login').reset();$('search').value=$('filter').value=$('msg').textContent=''}
+async function api(action,extra={}){
+const r=await fetch('https://nincaaxgnnpdohiutath.supabase.co/functions/v1/ad-orders',{method:'POST',headers:{'Content-Type':'application/json',...(jwt?{Authorization:'Bearer '+jwt}:{})},body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(25000)});
+const d=await r.json();
+if(!r.ok){if(r.status===401||r.status===403)logout();throw Error(d.error||String(r.status))}return d}
+async function run(fn){
+if(busy)return;busy=true;$('msg').textContent='لحظة…';$('panel').inert=true;$('login').inert=true;
+try{await fn();$('msg').textContent=''}catch(e){$('msg').textContent=e.message==='LOGIN'?'تحققي من حساب الإدارة وسجلي الدخول مجددًا.':'تعذّر إكمال العملية · '+e.message}finally{busy=false;$('panel').inert=$('login').inert=false}}
+function node(parent,tag,text=''){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function render(x){
+const card=node($('rows'),'article'),head=node(card,'div');head.className='line';
+node(head,'em',labels[x.status]);node(head,'time',new Date(x.created_at).toLocaleString('ar-SA-u-ca-gregory'));
+node(card,'code',x.id);node(card,'p',x.brief);node(card,'small',[x.quality,x.voice_language,x.voice_dialect].join(' · '));
+const actions=node(card,'nav');actions.style.marginTop='14px';
+const btn=(text,fn)=>{const b=node(actions,'button',text);b.onclick=()=>run(fn);return b};
+function fileLink(title,action){const b=btn(title,async()=>{const d=await api(action,{id:x.id});const a=node(actions,'a','تنزيل الآن');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';setTimeout(()=>a.remove(),240000)})}
+fileLink('صورة المنتج','image');
+if(x.status==='completed')fileLink('الفيديو النهائي','video');
+if(x.status==='pending')btn('بدء التنفيذ',async()=>{await api('start',{id:x.id});await list()}).className='primary';
+if(x.status==='in_progress'){
+const f=node(actions,'input');f.type='file';f.accept='video/mp4';
+const progress=node(card,'div');
+btn('رفع وتسليم الفيديو',async()=>{
+const v=f.files[0];if(!v||v.type!=='video/mp4'||v.size>52428800||await v.slice(4,8).text()!=='ftyp')throw Error('اختاري MP4 حتى 50 ميجابايت');
+if(!confirm('تسليم '+v.name+' للطلب '+x.id+'؟'))return;
+try{progress.textContent='جارٍ رفع الفيديو…';const sign=await api('prepare',{id:x.id});
+const result=await fetch(sign.url,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:v,signal:AbortSignal.timeout(300000)});
+if(!result.ok)throw Error('رفع الفيديو '+result.status);
+progress.textContent='جارٍ تأكيد التسليم…';await api('finish',{id:x.id,file:sign.file});await list()
+}finally{progress.textContent=''}
+}).className='primary'}}
+async function list(){
+const d=await api('list',{page,filter:$('filter').value,search:$('search').value.trim()});
+$('rows').replaceChildren();d.rows.forEach(render);if(!d.rows.length)node($('rows'),'p','لا توجد طلبات مطابقة');
+$('total').textContent='الطلبات '+d.count+' · صفحة '+(page+1);$('next').hidden=(page+1)*15>=d.count;$('prev').hidden=!page}
+$('login').onsubmit=e=>{e.preventDefault();run(async()=>{const password=$('pw').value;$('pw').value='';jwt=(await api('login',{email:$('email').value.trim(),password})).access;$('login').hidden=true;$('exit').hidden=$('panel').hidden=false;await list()})};
+$('exit').onclick=()=>{if(!busy)logout()};$('filter').onchange=$('refresh').onclick=()=>run(()=>{page=0;return list()});
+$('prev').onclick=()=>run(()=>{page--;return list()});$('next').onclick=()=>run(()=>{page++;return list()});
+</script></html>
