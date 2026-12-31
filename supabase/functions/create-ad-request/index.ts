@@ -1,3 +1,13 @@
+import { AwsClient } from "npm:aws4fetch@1.0.20";
+function media(key:string){
+  const get=(n:string)=>Deno.env.get("R2_"+n)?.trim();
+  const account=get("ACCOUNT_ID"), bucket=get("BUCKET_NAME");
+  const accessKeyId=get("ACCESS_KEY_ID"),secretAccessKey=get("SECRET_ACCESS_KEY");
+  if(!account || !/^[a-f0-9]{32}$/i.test(account) || bucket!=="admaticai-media" || !accessKeyId || !secretAccessKey) throw Error("R2_CONFIG");
+  const client=new AwsClient({accessKeyId,secretAccessKey,service:"s3",region:"auto",retries:1});
+  const path="https://"+account+".r2.cloudflarestorage.com/"+bucket+"/"+key.split("/").map(encodeURIComponent).join("/");
+  return {client,path};
+}
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const origin = "https://raghadalsleme.github.io";
@@ -77,18 +87,20 @@ Deno.serve(async req => {
     const prior = await previous();
     if (prior.error) return reply(500,"READ");
     if (prior.data) return confirmSaved(200,prior.data);
-    const bucket = db.storage.from("product-images");
     const id = crypto.randomUUID();
-    const image_path = store.id+"/"+id+"."+ext;
-    const upload = await bucket.upload(image_path,image,{contentType:image.type,upsert:false});
-    if (upload.error) return reply(500,"UPLOAD");
+    const key="images/"+store.id+"/"+id+"."+ext;
+    const image_path="r2:"+key;
+    const {client,path}=media(key);
+    const upload=await client.fetch(path,{method:"PUT",body:await image.arrayBuffer(),
+      headers:{"Content-Type":image.type,"Content-Disposition":'attachment; filename="product.'+ext+'"',"If-None-Match":"*"}});
+    if(!upload.ok)return reply(500,"R2_UPLOAD");
     const saved = await db.from("ad_requests").insert({
       id,store_id:store.id,request_key,image_path,quality,voice_language,voice_dialect,brief
     });
     if (!saved.error) return confirmSaved(201,{id});
     const retry = await previous();
     if (!retry.error && retry.data?.id !== id && (saved.status<500 && saved.status>=400))
-      await bucket.remove([image_path]);
+      await client.fetch(path,{method:"DELETE"});
     return retry.data ? confirmSaved(200,retry.data) : reply(500,"SAVE");
   } catch {
     return reply(500,"REQUEST");
