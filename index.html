@@ -148,7 +148,7 @@ textarea{min-height:105px;resize:vertical}
 </div>
 
 <div class="formgroup">
-<label class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label>
+<label style="display:block;margin-bottom:14px"><input type="checkbox" id="withVoice" checked> <span data-ar="إضافة تعليق صوتي" data-en="Include voiceover">إضافة تعليق صوتي</span></label><label class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label>
 <select class="select" id="voiceLang">
 <option value="ar">العربية</option>
 <option value="en">English</option>
@@ -190,7 +190,7 @@ textarea{min-height:105px;resize:vertical}
 
 <button class="btn secondary" id="download" disabled style="width:100%" data-ar="تنزيل النص الإعلاني" data-en="Download ad copy">تنزيل النص الإعلاني</button>
 
-<p class="notice" style="margin-top:14px" data-ar="هذه نسخة واجهة تجريبية: إنشاء التصور والنص محليًا فقط. توليد الفيديو الفعلي، الصوت، الدفع وربط Higgsfield غير مفعّلة حتى دمج واجهات API والخلفية." data-en="Demo interface: concept and copy are generated locally only. Actual video, voice, payments and Higgsfield integration are not active until backend APIs are connected.">هذه نسخة واجهة تجريبية: إنشاء التصور والنص محليًا فقط. توليد الفيديو الفعلي، الصوت، الدفع وربط Higgsfield غير مفعّلة حتى دمج واجهات API والخلفية.</p>
+<p class="notice" data-ar="كل طلب يخصم فيديو من النوع المختار، ويخصم تعليقًا واحدًا عند اختيار الصوت. التنفيذ يدوي والدفع غير مفعّل." data-en="Each order uses one video of the selected type and one voiceover if selected. Manual fulfillment. Billing is inactive.">كل طلب يخصم فيديو من النوع المختار، ويخصم تعليقًا واحدًا عند اختيار الصوت. التنفيذ يدوي والدفع غير مفعّل.</p>
 </div>
 </section>
 
@@ -199,34 +199,34 @@ textarea{min-height:105px;resize:vertical}
 <section class="plans">
 <article class="plan">
 <span class="badge">Starter</span>
-<div class="price">59 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
+<div class="price">89 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
 <b data-ar="5 فيديوهات شهريًا" data-en="5 videos / month">5 فيديوهات شهريًا</b>
 <ul>
-<li data-ar="4 قياسية + 1 سينمائي" data-en="4 Standard + 1 Cinematic">4 قياسية + 1 سينمائي</li>
+<li data-ar="5 قياسية" data-en="5 Standard">5 قياسية</li>
 <li data-ar="نص إعلاني مقترح" data-en="Suggested ad copy">نص إعلاني مقترح</li>
-<li data-ar="اختيار اللغة والصوت" data-en="Language and voice options">اختيار اللغة والصوت</li>
+<li data-ar="تعليق صوتي لفيديوهين" data-en="2 voiceovers">تعليق صوتي لفيديوهين</li>
 </ul>
 </article>
 
 <article class="plan featured">
-<span class="badge">PRO · Popular</span>
-<div class="price">149 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
+<span class="badge">Pro</span>
+<div class="price">249 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
 <b data-ar="15 فيديو شهريًا" data-en="15 videos / month">15 فيديو شهريًا</b>
 <ul>
 <li data-ar="12 قياسية + 3 سينمائية" data-en="12 Standard + 3 Cinematic">12 قياسية + 3 سينمائية</li>
-<li data-ar="خيارات صوت أكثر" data-en="More voice options">خيارات صوت أكثر</li>
-<li data-ar="تخصيص هوية المتجر" data-en="Store branding">تخصيص هوية المتجر</li>
+<li data-ar="8 تعليقات صوتية" data-en="8 voiceovers">8 تعليقات صوتية</li>
+
 </ul>
 </article>
 
 <article class="plan">
 <span class="badge">Business</span>
-<div class="price">399 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
+<div class="price">599 <small>ر.س / <span data-ar="شهر" data-en="mo">شهر</span></small></div>
 <b data-ar="40 فيديو شهريًا" data-en="40 videos / month">40 فيديو شهريًا</b>
 <ul>
-<li data-ar="32 قياسية + 8 سينمائية" data-en="32 Standard + 8 Cinematic">32 قياسية + 8 سينمائية</li>
-<li data-ar="قوالب متقدمة" data-en="Advanced templates">قوالب متقدمة</li>
-<li data-ar="أولوية في المعالجة" data-en="Priority processing">أولوية في المعالجة</li>
+<li data-ar="30 قياسية + 10 سينمائية" data-en="30 Standard + 10 Cinematic">30 قياسية + 10 سينمائية</li>
+<li data-ar="25 تعليقًا صوتيًا" data-en="25 voiceovers">25 تعليقًا صوتيًا</li>
+
 </ul>
 </article>
 </section>
@@ -456,13 +456,49 @@ $('#download').onclick=()=>{
     note.setAttribute('role','status');
     $('#status').after(send,note);
     let key=crypto.randomUUID(), busy=false, done=false;
+    const vo=$('#withVoice'), pill=$('#planPill');
+    const quotaPanel=document.createElement('div');
+    quotaPanel.style.cssText='background:#241b3b;border:1px solid #594280;padding:16px;border-radius:16px;margin-bottom:14px;line-height:1.9';
+    const meter=document.createElement('span'), reload=document.createElement('button');
+    reload.type='button'; reload.className='pill'; reload.style.cssText='margin-inline-start:10px;cursor:pointer;color:inherit';
+    quotaPanel.append(meter,reload);
+    document.querySelector('header.top').after(quotaPanel);
+    let b=null, loading=false, failed=false, version=0;
+    function renderQuota(){
+      const ar=lang==='ar', t=(x,y)=>ar?x:y;
+      pill.textContent=b?b.plan_name+' · '+b.total+' '+t('متبقي','left'):'AdMatic AI';
+      reload.textContent=t('تحديث','Refresh');reload.disabled=busy||loading;
+      const available=b && b.total>0 && (quality==='cinematic'?b.cinematic>0:b.total>b.cinematic) && (!vo.checked||b.voice>0);
+      meter.textContent=loading?t('جارٍ جلب الرصيد…','Loading balance…'):failed?t('تعذّر جلب الرصيد. حاولي التحديث.','Balance unavailable. Refresh to retry.'):!b?t('لا يوجد اشتراك ساري.','No active subscription.'):
+        t('المتبقي من الباقة · قياسي ','Remaining · Standard ')+(b.total-b.cinematic)+t(' · سينمائي ',' · Cinematic ')+b.cinematic+t(' · صوت ',' · Voice ')+b.voice+t(' · حتى ',' · Until ')+new Date(b.ends_at).toLocaleDateString(ar?'ar-SA-u-ca-gregory':'en-GB')+
+        (available?'':t(' — الرصيد لا يكفي للخيارات الحالية.',' — Insufficient balance for these options.'));
+      send.disabled=busy||done||loading||!available;
+      $('#voiceLang').disabled=$('#accent').disabled=busy||!vo.checked;
+    }
+    async function refreshQuota(){
+      const v=++version;loading=true;renderQuota();
+      try{
+        const form=new FormData();
+        form.append('token',embedded.auth.getToken());form.append('action','balance');
+        const response=await fetch(VERIFY_SESSION_URL.replace('verify-salla-session','create-ad-request'),{method:'POST',body:form,signal:AbortSignal.timeout(15000)});
+        const out=await response.json();
+        if(v!==version)return;
+        if(!response.ok||out.code!=='BALANCE')throw Error();
+        b=out.balance;failed=false;
+        if(b && b.voice===0)vo.checked=false;
+      }catch{if(v===version){b=null;failed=true}}
+      finally{if(v===version){loading=false;renderQuota()}}
+    }
+    reload.onclick=refreshQuota;
+    $('#langBtn').addEventListener('click',renderQuota);
+    refreshQuota();
     function changed(){
       key=crypto.randomUUID();
       done=false;
-      send.disabled=busy;
+      renderQuota();
       note.textContent='';
     }
-    for(const el of document.querySelectorAll('#productName,#imageInput,#brief,#voiceLang,#accent,[data-quality]')){
+    for(const el of document.querySelectorAll('#productName,#imageInput,#brief,#voiceLang,#withVoice,#accent,[data-quality]')){
       el.addEventListener(el.dataset.quality?'click':'input',changed);
     }
     send.onclick=async()=>{
@@ -475,15 +511,15 @@ $('#download').onclick=()=>{
         return say('اختاري صورة JPG أو PNG أو WebP حتى ٥ ميجابايت.','Select a JPG, PNG or WebP up to 5 MB.');
       if(!brief || text.length>3000)return say('أضيفي وصفًا، بحد أقصى ٣٠٠٠ حرف مع اسم المنتج.','Add a brief. Maximum 3000 characters including product name.');
       const current=key;
-      busy=send.disabled=true;
-      const controls=[...document.querySelectorAll('#productName,#brief,#voiceLang,#accent,#imageInput,[data-quality]')];
+      busy=send.disabled=true;reload.disabled=true;
+      const controls=[...document.querySelectorAll('#productName,#brief,#voiceLang,#withVoice,#accent,#imageInput,[data-quality]')];
       controls.forEach(x=>x.disabled=true);
       say('جارٍ حفظ الطلب…','Saving request…');
       try{
         const data=new FormData();
         const language=$('#voiceLang').value;
         const accent=$('#accent').value;
-        for(const [k,v] of Object.entries({key:current,token:embedded.auth.getToken(),quality,brief:text,language,accent}))data.append(k,v);
+        for(const [k,v] of Object.entries({voice:vo.checked?"on":"off",key:current,token:embedded.auth.getToken(),quality,brief:text,language,accent}))data.append(k,v);
         data.append('image',image,'product');
         const r=await fetch(VERIFY_SESSION_URL.replace('verify-salla-session','create-ad-request'),{method:'POST',body:data,signal:AbortSignal.timeout(30000)});
         const out=await r.json().catch(()=>({}));
@@ -498,7 +534,7 @@ $('#download').onclick=()=>{
       }finally{
         controls.forEach(x=>x.disabled=false);
         busy=false;
-        send.disabled=done;
+        refreshQuota();
       }
     };
     $('#voiceLang').onchange=()=>$('#accent').selectedIndex=$('#voiceLang').value==='en'?3:0;
