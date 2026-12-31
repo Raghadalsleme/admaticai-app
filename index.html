@@ -157,7 +157,9 @@ document.getElementById('themeSwitch').onclick=()=>{
 </div>
 
 <div class="formgroup">
-<label style="display:block;margin-bottom:14px"><input type="checkbox" id="withVoice" autocomplete="off"> <span data-ar="إضافة تعليق صوتي" data-en="Include voiceover">إضافة تعليق صوتي</span></label><label for="voiceLang" class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label>
+<label style="display:block;margin-bottom:6px"><input type="checkbox" id="withVoice" autocomplete="off"> <span data-ar="إضافة صوت شخص يتكلم" data-en="Add a spoken voiceover">إضافة صوت شخص يتكلم</span></label>
+<small data-ar="هذا الخيار يضيف تعليقًا بصوت متحدث يقرأ النص. الموسيقى والمؤثرات الصوتية شيء مختلف ولا تحتاج رصيد صوت." data-en="This adds a spoken narration. Background music and sound effects are separate and do not use a voice credit.">هذا الخيار يضيف تعليقًا بصوت متحدث يقرأ النص. الموسيقى والمؤثرات الصوتية شيء مختلف ولا تحتاج رصيد صوت.</small>
+<label for="voiceLang" class="label" data-ar="لغة الصوت" data-en="Voice language">لغة الصوت</label>
 <select class="select" id="voiceLang">
 <option value="ar">العربية</option>
 <option value="en">English</option>
@@ -261,8 +263,8 @@ function updateDetails(){
  $('#scriptBox').hidden=!$('#withVoice').checked;
   const voice=$('#withVoice').checked, ar=lang==='ar';
   const type=quality==='cinematic'?(ar?'سينمائي':'Cinematic'):(ar?'قياسي':'Standard');
-  $('#cost').textContent=ar?'فيديو '+type+' واحد'+(voice?' + تعليق صوتي واحد':' بدون تعليق صوتي'):
-    '1 '+type+' video'+(voice?' + 1 voiceover':' without voiceover');
+  $('#cost').textContent=ar?'فيديو '+type+' واحد'+(voice?' + صوت شخص يتكلم (رصيد صوت واحد)':' بدون صوت متحدث (الموسيقى والمؤثرات لا تخصم رصيد صوت)'):
+    '1 '+type+' video'+(voice?' + spoken human voiceover (1 voice credit)':' without spoken voice (music and sound effects do not use voice credits)');
   const count=requestBrief().length;
   $('#length').textContent=count+(ar?' من ٣٠٠٠ حرف شاملة الاسم والنص والعناوين':' / 3000 characters including name, script and headings');
   $('#length').style.color=count>3000?'var(--danger)':'var(--muted)';
