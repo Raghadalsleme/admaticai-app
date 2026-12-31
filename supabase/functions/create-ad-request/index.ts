@@ -45,8 +45,14 @@ Deno.serve(async req => {
     const {data:store,error} = await db.from("stores").select("id")
       .eq("salla_store_id",String(session.merchant_id)).maybeSingle();
     if (error || !store) return reply(error?500:403,"STORE");
+    if(field("action")==="balance"){
+      const q=await db.rpc("ad_balance",{p_store:store.id}).maybeSingle();
+      if(q.error)return reply(503,"BALANCE");
+      return Response.json({code:"BALANCE",balance:q.data},{headers});
+    }
+    const wants_voice=field("voice")!=="off";
     const request_key = field("key"), quality = field("quality"), brief = field("brief");
-    const voice_language = field("language"), voice_dialect = field("accent");
+    const voice_language = field("language"), voice_dialect = wants_voice ? field("accent") : "بدون تعليق صوتي / No voiceover";
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request_key)
       || !["standard","cinematic"].includes(quality) || !brief || brief.length>3000
       || !["ar","en"].includes(voice_language) || !voice_dialect || voice_dialect.length>100)
@@ -87,6 +93,11 @@ Deno.serve(async req => {
     const prior = await previous();
     if (prior.error) return reply(500,"READ");
     if (prior.data) return confirmSaved(200,prior.data);
+    const balance=await db.rpc("ad_balance",{p_store:store.id}).maybeSingle();
+    if(balance.error)return reply(503,"BALANCE");
+    const b=balance.data as {total:number;cinematic:number;voice:number}|null;
+    if(!b)return reply(409,"NO_PLAN");
+    if(b.total<=0 || (quality==="cinematic"?b.cinematic<=0:b.total<=b.cinematic) || (wants_voice && b.voice<=0))return reply(409,"QUOTA_LIMIT");
     const id = crypto.randomUUID();
     const key="images/"+store.id+"/"+id+"."+ext;
     const image_path="r2:"+key;
@@ -95,12 +106,13 @@ Deno.serve(async req => {
       headers:{"Content-Type":image.type,"Content-Disposition":'attachment; filename="product.'+ext+'"',"If-None-Match":"*"}});
     if(!upload.ok)return reply(500,"R2_UPLOAD");
     const saved = await db.from("ad_requests").insert({
-      id,store_id:store.id,request_key,image_path,quality,voice_language,voice_dialect,brief
+      id,store_id:store.id,request_key,image_path,quality,voice_language,voice_dialect,brief,wants_voice
     });
     if (!saved.error) return confirmSaved(201,{id});
     const retry = await previous();
     if (!retry.error && retry.data?.id !== id && (saved.status<500 && saved.status>=400))
       await client.fetch(path,{method:"DELETE"});
+    if(!retry.data && ["NO_PLAN","QUOTA_LIMIT"].includes(saved.error.message))return reply(409,saved.error.message);
     return retry.data ? confirmSaved(200,retry.data) : reply(500,"SAVE");
   } catch {
     return reply(500,"REQUEST");
