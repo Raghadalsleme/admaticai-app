@@ -146,10 +146,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 <input class="field" id="productName" placeholder="مثال: عطر روز / e.g. Rose perfume">
 </div>
 
-<div class="formgroup">
-<label for="brief" class="label" data-ar="وصف الإعلان أو نقاط البيع" data-en="Ad brief or selling points">وصف الإعلان أو نقاط البيع</label>
-<textarea id="brief" required maxlength="3000" placeholder="ما الذي يميز المنتج؟ من الجمهور المستهدف؟ / What makes it special?"></textarea><small id="length"></small>
-</div>
+
 
 <div class="formgroup">
 <label class="label" data-ar="جودة الفيديو" data-en="Video quality">جودة الفيديو</label>
@@ -160,7 +157,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 </div>
 
 <div class="formgroup">
-<label style="display:block;margin-bottom:14px"><input type="checkbox" id="withVoice" checked> <span data-ar="إضافة تعليق صوتي" data-en="Include voiceover">إضافة تعليق صوتي</span></label><label for="voiceLang" class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label>
+<label style="display:block;margin-bottom:14px"><input type="checkbox" id="withVoice" autocomplete="off"> <span data-ar="إضافة تعليق صوتي" data-en="Include voiceover">إضافة تعليق صوتي</span></label><label for="voiceLang" class="label" data-ar="لغة التعليق الصوتي" data-en="Voice language">لغة التعليق الصوتي</label>
 <select class="select" id="voiceLang">
 <option value="ar">العربية</option>
 <option value="en">English</option>
@@ -177,9 +174,17 @@ document.getElementById('themeSwitch').onclick=()=>{
 </select>
 </div>
 
+<div id="scriptBox" hidden>
+<div class="formgroup"><label class="label" for="voiceScript" data-ar="نص التعليق الصوتي (اختياري)" data-en="Voiceover script (optional)">نص التعليق الصوتي (اختياري)</label>
+<textarea id="voiceScript" maxlength="3000" placeholder="اكتب النص كما تريد سماعه / Write the words to be spoken"></textarea>
+<small data-ar="إذا تركته فارغًا، نصيغ النص من وصفك ويُخصم رصيد صوت واحد." data-en="Leave blank for us to write it from your brief. One voice credit still applies.">إذا تركته فارغًا، نصيغ النص من وصفك ويُخصم رصيد صوت واحد.</small></div></div>
+<div class="formgroup">
+<label for="brief" class="label" data-ar="وصف الإعلان أو نقاط البيع" data-en="Ad brief or selling points">وصف الإعلان أو نقاط البيع</label>
+<textarea id="brief" required maxlength="3000" placeholder="ما الذي يميز المنتج؟ من الجمهور المستهدف؟ / What makes it special?"></textarea><small id="length"></small>
+</div>
 <div class="review">
 <strong data-ar="الخصم عند إرسال الطلب" data-en="Credits used on submission">الخصم عند تأكيد الطلب</strong>
-<div id="cost" aria-live="polite"></div>
+<div id="cost" aria-live="polite"></div><small id="remaining" aria-live="polite"></small>
 </div>
 <div class="status" id="status" aria-live="polite"></div>
 <div id="outside" hidden><span data-ar="لإرسال الطلب ومتابعته، افتح AdMatic AI من «تطبيقاتي» في لوحة تحكم متجرك في سلة." data-en="To submit and track requests, open AdMatic AI from My Apps in your Salla dashboard.">لإرسال الطلب ومتابعته، افتح AdMatic AI من «تطبيقاتي» في لوحة تحكم متجرك في سلة.</span></div>
@@ -192,6 +197,11 @@ document.getElementById('themeSwitch').onclick=()=>{
 <li><strong data-ar="حمّل الفيديو" data-en="Download your video">حمّل الفيديو</strong><p data-ar="افتح «طلباتي والفيديوهات». عند ظهور «مكتمل»، اضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو»." data-en="When marked Completed, open My requests and videos, select Get video link, then Download video.">عند ظهور «مكتمل»، افتح «طلباتي والفيديوهات» واضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو».</p></li></ol>
 <details><summary data-ar="ماذا لو انتهت صلاحية الرابط؟" data-en="What if the link expires?">ماذا لو انتهت صلاحية الرابط؟</summary>
 <p data-ar="رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهّز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد." data-en="Download links last 10 minutes. Generate a fresh link from the same request without submitting another order.">رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهّز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد.</p></details>
+<details><summary data-ar="كيف يُحسب الرصيد؟" data-en="How do credits work?">كيف يُحسب الرصيد؟</summary>
+<p data-ar="كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة، ويبقى رصيد الصوت كما هو عند إلغائه قبل الإرسال." data-en="Each order uses one video of the selected type from your total. Voiceover uses one separate voice credit only when enabled.">كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة عند تفعيله فقط.</p></details>
+<details><summary data-ar="أمثلة لطلبات افتراضية" data-en="Sample briefs">أمثلة لطلبات افتراضية</summary>
+<p data-ar="عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للّحظات اللي تبقى، عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد." data-en="Perfume · Cinematic with voice — Close up of the bottle at sunset. Script “Rose, for moments that last.” Uses one cinematic video and one voiceover.">عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للّحظات اللي تبقى، عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد.</p>
+<p data-ar="قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط." data-en="Coffee · Standard without voice — Show the grind, then a slow pour. End on the package. Uses one standard video only.">قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط.</p></details>
 <details><summary data-ar="كيف أكتب وصفًا واضحًا؟" data-en="What should I include in my brief?">كيف أكتب وصفًا واضحًا؟</summary>
 <p data-ar="مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة، وركّز على التغليف. اختم بعبارة «اطلبه الآن»." data-en="Example — A rose perfume for gifting. Show the bottle in warm light, highlight the packaging and end with “Order now”.">مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة، وركّز على التغليف. اختم بعبارة «اطلبه الآن».</p></details>
 </aside>
@@ -242,19 +252,25 @@ $('#imageInput').onchange=e=>{
   $('#imagePreview').classList.remove('hidden');
   $('#uploadPrompt').classList.add('hidden');
 };
+function requestBrief(){
+ const script=$('#withVoice').checked?$('#voiceScript').value.trim():'';
+ const brief=$('#brief').value.trim();
+ return [$('#productName').value.trim(),script?'نص التعليق الصوتي\n'+script+'\n\nوصف الإعلان\n'+brief:brief].filter(Boolean).join('\n');
+}
 function updateDetails(){
+ $('#scriptBox').hidden=!$('#withVoice').checked;
   const voice=$('#withVoice').checked, ar=lang==='ar';
   const type=quality==='cinematic'?(ar?'سينمائي':'Cinematic'):(ar?'قياسي':'Standard');
   $('#cost').textContent=ar?'فيديو '+type+' واحد'+(voice?' + تعليق صوتي واحد':' بدون تعليق صوتي'):
     '1 '+type+' video'+(voice?' + 1 voiceover':' without voiceover');
-  const count=[$('#productName').value.trim(),$('#brief').value.trim()].filter(Boolean).join('\n').length;
-  $('#length').textContent=count+(ar?' من ٣٠٠٠ حرف مع اسم المنتج':' / 3000 characters including product name');
+  const count=requestBrief().length;
+  $('#length').textContent=count+(ar?' من ٣٠٠٠ حرف شاملة الاسم والنص والعناوين':' / 3000 characters including name, script and headings');
   $('#length').style.color=count>3000?'var(--danger)':'var(--muted)';
   for(const id of ['#voiceLang','#accent']) $(id).closest('.formgroup').classList.toggle('voiceOff',!voice);
   document.querySelectorAll('[data-quality]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.quality===quality)));
 }
 document.querySelectorAll('[data-quality],#langBtn').forEach(el=>el.addEventListener('click',updateDetails));
-document.querySelectorAll('#productName,#brief,#withVoice').forEach(el=>el.addEventListener('input',updateDetails));
+document.querySelectorAll('#productName,#voiceScript,#brief,#withVoice').forEach(el=>el.addEventListener('input',updateDetails));
 updateDetails();
 </script>
 
@@ -430,6 +446,7 @@ updateDetails();
       pill.textContent=b?b.plan_name+' · '+b.total+' '+t('متبقي','left'):'AdMatic AI';
       reload.textContent=t('تحديث','Refresh');reload.disabled=busy||loading;
       const available=b && b.total>0 && (quality==='cinematic'?b.cinematic>0:b.total>b.cinematic) && (!vo.checked||b.voice>0);
+      $('#remaining').textContent=available&&!loading&&!failed?t('المتبقي بعد الطلب · ','After order · ')+(b.total-1)+t(' فيديو · ',' videos · ')+(b.voice-Number(vo.checked))+t(' تعليق صوتي',' voiceovers'):'';
       meter.textContent=loading?t('جارٍ جلب الرصيد…','Loading balance…'):failed?t('تعذّر جلب الرصيد. حاول التحديث.','Balance unavailable. Refresh to retry.'):!b?t('لا يوجد اشتراك ساري.','No active subscription.'):
         t('المتبقي من الباقة · قياسي ','Remaining · Standard ')+(b.total-b.cinematic)+t(' · سينمائي ',' · Cinematic ')+b.cinematic+t(' · صوت ',' · Voice ')+b.voice+t(' · حتى ',' · Until ')+new Date(b.ends_at).toLocaleDateString(ar?'ar-SA-u-ca-gregory':'en-GB')+
         (available?'':t(' — الرصيد لا يكفي للخيارات الحالية.',' — Insufficient balance for these options.'));
@@ -460,21 +477,21 @@ updateDetails();
       renderQuota();
       note.textContent='';
     }
-    for(const el of document.querySelectorAll('#productName,#imageInput,#brief,#voiceLang,#withVoice,#accent,[data-quality]')){
+    for(const el of document.querySelectorAll('#productName,#imageInput,#voiceScript,#brief,#voiceLang,#withVoice,#accent,[data-quality]')){
       el.addEventListener(el.dataset.quality?'click':'input',changed);
     }
     send.onclick=async()=>{
       if(busy || done)return;
       const image=$('#imageInput').files[0];
       const brief=$('#brief').value.trim();
-      const text=[$('#productName').value.trim(),brief].filter(Boolean).join('\n');
+      const text=requestBrief();
       const say=(ar,en)=>note.textContent=lang==='ar'?ar:en;
       if(!image || image.size>5242880 || !['image/png','image/jpeg','image/webp'].includes(image.type))
         return say('اختر صورة JPG أو PNG أو WebP حتى ٥ ميجابايت.','Select a JPG, PNG or WebP up to 5 MB.');
-      if(!brief || text.length>3000)return say('أضف وصفًا، بحد أقصى ٣٠٠٠ حرف مع اسم المنتج.','Add a brief. Maximum 3000 characters including product name.');
+      if(!brief || text.length>3000)return say('أضف وصفًا، بحد أقصى ٣٠٠٠ حرف شاملة الاسم والنص والعناوين.','Add a brief. Maximum 3000 characters including name, script and headings.');
       const current=key;
       busy=send.disabled=true;reload.disabled=true;
-      const controls=[...document.querySelectorAll('#productName,#brief,#voiceLang,#withVoice,#accent,#imageInput,[data-quality]')];
+      const controls=[...document.querySelectorAll('#productName,#voiceScript,#brief,#voiceLang,#withVoice,#accent,#imageInput,[data-quality]')];
       controls.forEach(x=>x.disabled=true);
       say('جارٍ حفظ الطلب…','Saving request…');
       try{
