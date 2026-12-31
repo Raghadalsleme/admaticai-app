@@ -9,7 +9,12 @@
 <title>AdMatic AI — AI Video Ads</title>
 
 <!-- Salla Embedded SDK -->
-<script src="https://unpkg.com/@salla.sa/embedded-sdk/dist/umd/index.js"></script>
+<meta name="referrer" content="no-referrer">
+<script>
+// SDK 0.2.7 checks this build flag when validating the dashboard origin.
+window.process ??= Object.freeze({env: Object.freeze({NODE_ENV: 'production'})});
+</script>
+<script src="https://unpkg.com/@salla.sa/embedded-sdk@0.2.7/dist/umd/index.js"></script>
 
 <style>
 :root{--bg:#0e0b18;--panel:#171326;--panel2:#201a34;--line:#342a50;--text:#f7f3ff;--muted:#b6abc9;--purple:#9b72ff;--pink:#d28cff;--mint:#8ce8d1;--danger:#ff9caa;--shadow:0 18px 60px #0006}
@@ -346,6 +351,8 @@ $('#download').onclick=()=>{
   ].join(";");
 
   panel.textContent = "AdMatic AI: جاري بدء الاتصال بسلة...";
+  const appElements = Array.from(document.body.children).filter(el => el.tagName !== "SCRIPT" && !el.inert);
+  for (const el of appElements) el.inert = true;
   document.body.appendChild(panel);
 
   const show = (message) => {
@@ -379,7 +386,7 @@ $('#download').onclick=()=>{
     show("المرحلة 2/4: جاري تهيئة الاتصال مع لوحة سلة...");
 
     await withTimeout(
-      embedded.init({ debug: true }),
+      embedded.init(),
       15000,
       "SDK_INIT_TIMEOUT"
     );
@@ -438,7 +445,9 @@ $('#download').onclick=()=>{
     }
 
     stage = "ready";
-    show("تم الاتصال بمتجر سلة بنجاح. يمكنك استخدام AdMatic AI.");
+    for (const el of appElements) el.inert = false;
+    panel.textContent = "تم التحقق من جلسة المتجر بنجاح";
+    setTimeout(() => panel.remove(), 2400);
     console.info("AdMatic Salla initialization completed.");
 
   } catch (error) {
