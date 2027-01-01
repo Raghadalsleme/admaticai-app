@@ -96,6 +96,14 @@ summary{cursor:pointer;font-weight:650}
 .label{font-size:15px;color:var(--text)}
 #imageInput{margin-top:8px;font-size:13px}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.guide{grid-row:1}.guide li{margin:12px 0}.guide p{font-size:14px}}
+#showreel[hidden]{display:none}
+.reel-grid{display:grid;grid-template-columns:1fr 1.85fr 1fr;gap:16px}
+.reel-grid figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.reel-grid video{display:block;width:100%;aspect-ratio:9/16;background:#100d13;object-fit:contain}
+.reel-grid figure:nth-child(2) video{aspect-ratio:16/9;margin:auto}
+.reel-grid figcaption{padding:16px;display:flex;align-items:center;justify-content:space-between;color:var(--text);font-weight:700}
+.reel-grid time{color:var(--mint);font:14px monospace}
+@media(max-width:850px){.reel-grid{grid-template-columns:100%;max-width:480px;margin:auto}.reel-grid video{max-height:66vh}}
 </style>
 </head>
 
@@ -203,11 +211,30 @@ document.getElementById('themeSwitch').onclick=()=>{
 <p data-ar="كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة ويبقى رصيد الصوت كما هو عند إلغائه قبل الإرسال." data-en="Each order uses one video of the selected type from your total. Voiceover uses one separate voice credit only when enabled.">كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة عند تفعيله فقط.</p></details>
 <details><summary data-ar="أمثلة لطلبات افتراضية" data-en="Sample briefs">أمثلة لطلبات افتراضية</summary>
 <p data-ar="عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للحظات اللي تبقى عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد." data-en="Perfume · Cinematic with voice — Close up of the bottle at sunset. Script “Rose for moments that last.” Uses one cinematic video and one voiceover.">عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للحظات اللي تبقى عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد.</p>
-<p data-ar="قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط." data-en="Coffee · Standard without voice — Show the grind then a slow pour. End on the package. Uses one standard video only.">قهوة · قياسي بدون صوت — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط.</p></details>
+<p data-ar="قهوة · قياسي بدون تعليق صوتي — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط." data-en="Coffee · Standard without voice — Show the grind then a slow pour. End on the package. Uses one standard video only.">قهوة · قياسي بدون تعليق صوتي — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط.</p></details>
 <details><summary data-ar="كيف أكتب وصفًا واضحًا؟" data-en="What should I include in my brief?">كيف أكتب وصفًا واضحًا؟</summary>
 <p data-ar="مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة وركز على التغليف. اختم بعبارة «اطلبه الآن»." data-en="Example — A rose perfume for gifting. Show the bottle in warm light and highlight the packaging and end with “Order now”.">مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة وركز على التغليف. اختم بعبارة «اطلبه الآن».</p></details>
 </aside>
 </section>
+<section id="showreel" hidden aria-labelledby="work-title">
+<h2 class="section-title" id="work-title" data-ar="نماذج من أعمالنا" data-en="Our work">نماذج من أعمالنا</h2>
+<div class="reel-grid">
+<figure><video controls playsinline preload="metadata" aria-labelledby="film0" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/hf_20261231_224757_2c2ab6b6-6fcd-4456-8de0-a38e8e30149d.mp4#t=0.1"></video><figcaption><span id="film0" data-ar="الساعة" data-en="Watch">الساعة</span><time dir="ltr" datetime="PT20S">00:20</time></figcaption></figure>
+<figure><video controls playsinline preload="metadata" aria-labelledby="film1" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/SAMT_Anatomy-of-Silence_15s_v2.mp4#t=0.1"></video><figcaption><span id="film1" data-ar="صمت" data-en="SAMT">صمت</span><time dir="ltr" datetime="PT15S">00:15</time></figcaption></figure>
+<figure><video controls playsinline preload="metadata" aria-labelledby="film2" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/qishr-ad-tiktok.mp4#t=0.1"></video><figcaption><span id="film2" data-ar="قشر" data-en="Qishr">قشر</span><time dir="ltr" datetime="PT21S">00:21</time></figcaption></figure>
+</div></section>
+<script>
+(()=>{
+ const gallery=document.getElementById('showreel');
+ const clips=[...gallery.querySelectorAll('video')];
+ const ready=()=>{gallery.hidden=!clips.every((v,i)=>v.readyState>=1&&!v.error&&Math.abs(v.duration-[20,15,21][i])<1)};
+ clips.forEach(v=>{
+ v.addEventListener('loadedmetadata',ready);
+ v.addEventListener('play',()=>clips.forEach(other=>{if(other!==v)other.pause()}));
+ });
+ ready();
+})();
+</script>
 <footer class="foot">© <span id="year"></span> AdMatic AI</footer>
 
 </main>
