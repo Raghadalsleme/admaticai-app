@@ -97,10 +97,17 @@ summary{cursor:pointer;font-weight:650}
 #imageInput{margin-top:8px;font-size:13px}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.guide{grid-row:1}.guide li{margin:12px 0}.guide p{font-size:14px}}
 #showreel[hidden]{display:none}
-.reel-grid{display:grid;grid-template-columns:1fr 1.85fr 1fr;gap:16px}
+.reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:auto;gap:16px}
 .reel-grid figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column}
 .reel-grid video{display:block;width:100%;aspect-ratio:9/16;background:#100d13;object-fit:contain}
-.reel-grid figure:nth-child(2) video{aspect-ratio:16/9;margin:auto}
+
+.seg button.spent,#voiceChoice.spent{background:#39383c;color:#dedde1;border:1px solid #747378;cursor:not-allowed}
+:root[data-theme="light"] .seg button.spent,:root[data-theme="light"] #voiceChoice.spent{background:#e7e7e7;color:#505050;border-color:#bcbcbc}
+#voiceChoice.spent{padding:10px 12px;border-radius:12px}
+#voiceChoice.spent input{cursor:not-allowed}
+.spent .quotaNote{display:block;font-size:.83rem;font-weight:600;margin-top:4px}
+#voiceChoice.spent .quotaNote{display:inline;margin-inline-start:8px}
+
 .reel-grid figcaption{padding:16px;display:flex;align-items:center;justify-content:space-between;color:var(--text);font-weight:700}
 .reel-grid time{color:var(--mint);font:14px monospace}
 @media(max-width:850px){.reel-grid{grid-template-columns:100%;max-width:480px;margin:auto}.reel-grid video{max-height:66vh}}
@@ -159,13 +166,13 @@ document.getElementById('themeSwitch').onclick=()=>{
 <div class="formgroup">
 <label class="label" data-ar="جودة الفيديو" data-en="Video quality">جودة الفيديو</label>
 <div class="seg">
-<button class="active" data-quality="standard"><span data-ar="قياسي" data-en="Standard">قياسي</span></button>
-<button data-quality="cinematic"><span data-ar="سينمائي" data-en="Cinematic">سينمائي</span></button>
+<button class="active" data-quality="standard"><span data-ar="قياسي" data-en="Standard">قياسي</span><small class="quotaNote" hidden></small></button>
+<button data-quality="cinematic"><span data-ar="سينمائي" data-en="Cinematic">سينمائي</span><small class="quotaNote" hidden></small></button>
 </div>
 </div>
 
 <div class="formgroup">
-<label style="display:block;margin-bottom:6px"><input type="checkbox" id="withVoice" autocomplete="off"> <span data-ar="إضافة صوت شخص يتكلم" data-en="Add a spoken voiceover">إضافة صوت شخص يتكلم</span></label>
+<label id="voiceChoice" style="display:block;margin-bottom:6px"><input type="checkbox" id="withVoice" autocomplete="off"> <span data-ar="إضافة صوت شخص يتكلم" data-en="Add a spoken voiceover">إضافة صوت شخص يتكلم</span><small class="quotaNote" hidden></small></label>
 <small data-ar="هذا الخيار يضيف تعليقًا بصوت متحدث يقرأ النص. الموسيقى والمؤثرات الصوتية شيء مختلف ولا تحتاج رصيد صوت." data-en="This adds a spoken narration. Background music and sound effects are separate and do not use a voice credit.">هذا الخيار يضيف تعليقًا بصوت متحدث يقرأ النص. الموسيقى والمؤثرات الصوتية شيء مختلف ولا تحتاج رصيد صوت.</small>
 <label for="voiceLang" class="label" data-ar="لغة الصوت" data-en="Voice language">لغة الصوت</label>
 <select class="select" id="voiceLang">
@@ -220,14 +227,13 @@ document.getElementById('themeSwitch').onclick=()=>{
 <h2 class="section-title" id="work-title" data-ar="نماذج من أعمالنا" data-en="Our work">نماذج من أعمالنا</h2>
 <div class="reel-grid">
 <figure><video controls playsinline preload="metadata" aria-labelledby="film0" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/hf_20261231_224757_2c2ab6b6-6fcd-4456-8de0-a38e8e30149d.mp4#t=0.1"></video><figcaption><span id="film0" data-ar="الساعة" data-en="Watch">الساعة</span><time dir="ltr" datetime="PT20S">00:20</time></figcaption></figure>
-<figure><video controls playsinline preload="metadata" aria-labelledby="film1" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/SAMT_Anatomy-of-Silence_15s_v2.mp4#t=0.1"></video><figcaption><span id="film1" data-ar="صمت" data-en="SAMT">صمت</span><time dir="ltr" datetime="PT15S">00:15</time></figcaption></figure>
 <figure><video controls playsinline preload="metadata" aria-labelledby="film2" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/qishr-ad-tiktok.mp4#t=0.1"></video><figcaption><span id="film2" data-ar="قشر" data-en="Qishr">قشر</span><time dir="ltr" datetime="PT21S">00:21</time></figcaption></figure>
 </div></section>
 <script>
 (()=>{
  const gallery=document.getElementById('showreel');
  const clips=[...gallery.querySelectorAll('video')];
- const ready=()=>{gallery.hidden=!clips.every((v,i)=>v.readyState>=1&&!v.error&&Math.abs(v.duration-[20,15,21][i])<1)};
+ const ready=()=>{gallery.hidden=!clips.every((v,i)=>v.readyState>=1&&!v.error&&Math.abs(v.duration-[20,21][i])<1)};
  clips.forEach(v=>{
  v.addEventListener('loadedmetadata',ready);
  v.addEventListener('play',()=>clips.forEach(other=>{if(other!==v)other.pause()}));
@@ -474,6 +480,26 @@ updateDetails();
       pill.hidden=!b;
       pill.textContent=b?b.plan_name+' · '+b.total+' '+t('متبقي','left'):'AdMatic AI';
       reload.textContent=t('تحديث','Refresh');reload.disabled=busy||loading;
+      const known=!!b&&!failed&&!loading;
+      function setQuotaState(control,container,empty){
+        control.disabled=busy||loading||failed||!b||empty;
+        container.classList.toggle('spent',empty);
+        const note=container.querySelector('.quotaNote');
+        note.hidden=!empty;
+        note.textContent=empty?t('نفد الرصيد','Out of credits'):'';
+      }
+      document.querySelectorAll('[data-quality]').forEach(el=>{
+        const cinema=el.dataset.quality==='cinematic';
+        const empty=known&&(b.total<=0||(cinema?b.cinematic<=0:b.total<=b.cinematic));
+        setQuotaState(el,el,empty);
+        const selected=quality===el.dataset.quality&&!empty;
+        el.classList.toggle('active',selected);
+        el.setAttribute('aria-pressed',String(selected));
+      });
+      setQuotaState(vo,$('#voiceChoice'),known&&b.voice<=0);
+      if(known && (b.total<=0 || (quality==='cinematic'?b.cinematic<=0:b.total<=b.cinematic))){
+        $('#cost').textContent=b.total>0?t('اختر نوع الفيديو المتاح','Select the available video style'):t('نفد الرصيد','Out of credits');
+      }
       const available=b && b.total>0 && (quality==='cinematic'?b.cinematic>0:b.total>b.cinematic) && (!vo.checked||b.voice>0);
       $('#remaining').textContent=available&&!loading&&!failed?t('المتبقي بعد الطلب · ','After order · ')+(b.total-1)+t(' فيديو · ',' videos · ')+(b.voice-Number(vo.checked))+t(' تعليق صوتي',' voiceovers'):'';
       meter.textContent=loading?t('جارٍ جلب الرصيد…','Loading balance…'):failed?t('تعذر جلب الرصيد. حاول التحديث.','Balance unavailable. Refresh to retry.'):!b?t('لا يوجد اشتراك ساري.','No active subscription.'):
@@ -492,7 +518,8 @@ updateDetails();
         if(v!==version)return;
         if(!response.ok||out.code!=='BALANCE')throw Error();
         b=out.balance;failed=false;
-        if(b && b.voice===0){vo.checked=false;updateDetails()}
+        if(b && b.voice<=0)vo.checked=false;
+        updateDetails()
       }catch{if(v===version){b=null;failed=true}}
       finally{if(v===version){loading=false;renderQuota()}}
     }
@@ -510,7 +537,7 @@ updateDetails();
       el.addEventListener(el.dataset.quality?'click':'input',changed);
     }
     send.onclick=async()=>{
-      if(busy || done)return;
+      if(busy || done || send.disabled)return;
       const image=$('#imageInput').files[0];
       const brief=$('#brief').value.trim();
       const text=requestBrief();
