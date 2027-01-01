@@ -1,0 +1,315 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/; connect-src https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2C1F33">
+<script>
+function setAdmaticTheme(light){
+  document.documentElement.dataset.theme=light?'light':'dark';
+  document.querySelector('meta[name="theme-color"]').content=light?'#FCF6EE':'#2C1F33';
+}
+try { setAdmaticTheme(localStorage.getItem('admatic.review.theme')==='light') }
+catch { setAdmaticTheme(false) }
+</script>
+<meta name="description" content="AdMatic AI — حول صور منتجاتك إلى أفكار إعلانية وفيديوهات بالذكاء الاصطناعي.">
+<title>AdMatic AI — Salla Review</title><style>
+:root{color-scheme:dark;--bg:#2C1F33;--panel:#402F47;--panel2:#34253C;--line:#78667C;--text:#FFF6EB;--muted:#DFCFD9;--purple:#D9BC98;--mint:#EDCFA6;--danger:#ffacb5;--shadow:0 8px 28px #150b191f;--gold:#B9A38B;--ink:#2C1F33;--action:#D7B994;--on-action:var(--ink)}
+:root[data-theme="light"]{color-scheme:light;--bg:#FCF6EE;--panel:#FFFBF6;--panel2:#F4EADF;--line:#BFAB99;--text:var(--ink);--muted:#625265;--purple:#72512E;--mint:#704D29;--danger:#9E273C;--action:var(--ink);--on-action:#FFF6EB;--shadow:0 8px 28px #50361e0d}
+[data-theme=dark] .toDark,[data-theme=light] .toLight{display:none}
+.wave{width:44px;flex:none}
+.top,.top-actions{flex-wrap:wrap}
+.top{border-bottom:1px solid var(--line);padding-bottom:18px}
+#planPill,.seg button.active{background:var(--gold);color:var(--ink);font-weight:750;border-color:transparent}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+input{accent-color:var(--purple);max-width:100%}
+::placeholder{color:var(--muted);opacity:1}
+.grid>*{min-width:0}
+button:not(:disabled):hover{filter:brightness(1.1);border-color:var(--purple)}
+@media(max-width:540px){.top-actions{gap:6px;width:100%}.top-actions .pill{padding:8px;font-size:13px}.grid .card{padding:14px}.seg button{min-width:0;overflow-wrap:anywhere}}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.pill,.btn,.select,textarea,.field{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 14px}
+.btn{background:var(--action);color:var(--on-action);border:0;font-weight:750;padding:14px}
+.btn.secondary{color:var(--text);background:var(--panel2);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+h1.section-title{font-size:clamp(28px,4vw,40px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.section-title{font-size:23px;margin:32px 0 14px}
+.label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+.upload{min-height:220px;border:1.5px dashed var(--gold);border-radius:17px;background:var(--panel2);display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;overflow:hidden}
+.upload img{max-width:100%;max-height:230px;object-fit:contain;border-radius:12px}
+.upload input{display:none}
+.upload .ico{font-size:34px}
+.formgroup{margin-bottom:17px}
+.select,textarea,.field{width:100%;outline:none}
+.select:focus,textarea:focus,.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--gold)}
+textarea{min-height:105px;resize:vertical}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;padding:13px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+
+
+.status{font-size:13px;color:var(--mint);margin-top:10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.plan.featured{border-color:var(--purple);box-shadow:0 0 0 1px var(--gold)}
+.price{font-size:30px;font-weight:850;margin:8px 0}
+.plan ul{padding-inline-start:20px;color:var(--muted)}
+.foot{margin:38px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+.badge{font-size:11px;border-radius:30px;background:var(--panel2);color:var(--mint);padding:5px 9px}
+.notice{padding:14px;border-radius:14px;background:var(--panel2);color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+@media(max-width:800px){.wrap{padding:16px}.hero,.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.hero{margin-top:12px}.top{align-items:flex-start}.hero-card{padding:14px}}
+@media(min-width:801px){.workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.intro{color:var(--muted);font-size:17px;margin-bottom:22px}
+.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.guide h2{font-size:21px;margin:0}
+.guide ol{list-style:none;padding:0;counter-reset:step}
+.guide li{position:relative;padding-inline-start:46px;margin:22px 0;counter-increment:step}
+.guide li:before{content:counter(step);position:absolute;inset-inline-start:0;background:var(--gold);color:var(--ink);font-weight:bold;border-radius:50%;width:32px;line-height:32px;text-align:center}
+.guide p{margin:5px 0;color:var(--muted)}
+.guide details{border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:650}
+.review{background:var(--panel2);border-inline-start:3px solid var(--gold);padding:14px 18px;border-radius:12px;margin:16px 0}
+.review strong{color:var(--mint)}
+.voiceOff>select,.voiceOff>.label{display:none}
+.status{overflow-wrap:anywhere;margin-bottom:10px}
+.label{font-size:15px;color:var(--text)}
+#imageInput{margin-top:8px;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.guide{grid-row:1}.guide li{margin:12px 0}.guide p{font-size:14px}}
+#showreel[hidden]{display:none}
+.reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1132px;margin:auto;gap:16px}
+.reel-grid figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.reel-grid video{display:block;width:100%;aspect-ratio:9/16;background:#100d13;object-fit:contain}
+
+.seg button.spent,#voiceChoice.spent{background:#39383c;color:#dedde1;border:1px solid #747378;cursor:not-allowed}
+:root[data-theme="light"] .seg button.spent,:root[data-theme="light"] #voiceChoice.spent{background:#e7e7e7;color:#505050;border-color:#bcbcbc}
+#voiceChoice.spent{padding:10px 12px;border-radius:12px}
+#voiceChoice.spent input{cursor:not-allowed}
+.spent .quotaNote{display:block;font-size:.83rem;font-weight:600;margin-top:4px}
+#voiceChoice.spent .quotaNote{display:inline;margin-inline-start:8px}
+
+.reel-grid figcaption{padding:16px;display:flex;align-items:center;justify-content:space-between;color:var(--text);font-weight:700}
+.reel-grid time{color:var(--mint);font:14px monospace}
+@media(max-width:850px){.reel-grid{grid-template-columns:100%;max-width:480px;margin:auto}.reel-grid video{max-height:66vh}}
+[hidden]{display:none!important}#gate{max-width:460px;margin:8vh auto}#gate input,.wide{width:100%;margin:8px 0 18px}#notice{color:var(--mint);line-height:1.8;margin:25px auto}#gate p{line-height:1.8}button:disabled,#voiceChoice.off{opacity:.55;filter:grayscale(1);cursor:not-allowed}#history video{max-width:100%;max-height:360px;display:block;margin:18px auto;border-radius:16px}#history p{overflow-wrap:anywhere}#history{margin:20px 0}#history summary{cursor:pointer}#error{color:var(--danger)}.quotaNote{display:block}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="top">
+<div class="brand">
+<svg class="wave" viewBox="0 0 68 60" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="8" height="60" rx="4"/><rect x="10" y="8" width="8" height="44" rx="4"/><rect x="20" y="16" width="8" height="28" rx="4"/><rect x="30" y="21" width="8" height="18" rx="4" fill="#B9A38B"/><rect x="40" y="16" width="8" height="28" rx="4"/><rect x="50" y="8" width="8" height="44" rx="4"/><rect x="60" y="0" width="8" height="60" rx="4"/></svg><span dir="ltr">AdMatic AI</span>
+</div>
+<div class="top-actions">
+<button class="pill" type="button" id="themeSwitch">
+<span class="toLight" data-ar="☀ فاتح" data-en="☀ Light">☀ فاتح</span>
+<span class="toDark" data-ar="☾ داكن" data-en="☾ Dark">☾ داكن</span>
+</button>
+<button class="pill" id="langBtn">English</button>
+<span class="pill" id="planPill" hidden></span>
+</div>
+</header>
+<script>
+document.getElementById('themeSwitch').onclick=()=>{
+  setAdmaticTheme(document.documentElement.dataset.theme!=='light');
+  try { localStorage.setItem('admatic.review.theme',document.documentElement.dataset.theme) } catch {}
+};
+</script>
+<form id="gate" class="card" autocomplete="off"><h1><span data-ar="تجربة المراجعة" data-en="Reviewer demo">تجربة المراجعة</span></h1><p><span data-ar="هذه محاكاة محلية بحساب تجريبي فقط. استخدم بيانات المراجعة المرفقة ولا تدخل بيانات حسابك الشخصي." data-en="Local simulation. Use only the supplied demo credentials. Never enter your personal login.">هذه محاكاة محلية بحساب تجريبي فقط. استخدم بيانات المراجعة المرفقة ولا تدخل بيانات حسابك الشخصي.</span></p>
+<label><span data-ar="اسم المستخدم التجريبي" data-en="Demo username">اسم المستخدم التجريبي</span><input class="field" required dir="ltr" id="user" autocomplete="off"></label>
+<label><span data-ar="كلمة المرور التجريبية" data-en="Demo password">كلمة المرور التجريبية</span><input class="field" required dir="ltr" id="pass" type="password" autocomplete="new-password"></label>
+<p id="error" hidden role="alert"><span data-ar="تحقق من بيانات المراجعة" data-en="Check your demo credentials">تحقق من بيانات المراجعة</span></p>
+<button class="btn wide"><span data-ar="دخول التجربة" data-en="Enter demo">دخول التجربة</span></button></form>
+<div id="studio" hidden><div id="notice"><span data-ar="تجربة محلية لفريق سلة. الصور تبقى على جهازك. الخصم وهمي والنتيجة مثال جاهز من إعلان العطر. تحديث الصفحة يعيد ضبط التجربة." data-en="Local Salla demo. Images stay on your device. Credits are simulated and the result is a prerecorded perfume sample. Reload to reset.">تجربة محلية لفريق سلة. الصور تبقى على جهازك. الخصم وهمي والنتيجة مثال جاهز من إعلان العطر. تحديث الصفحة يعيد ضبط التجربة.</span></div>
+<button class="pill" onclick="location.reload()"><span data-ar="إنهاء التجربة" data-en="End demo">إنهاء التجربة</span></button>
+<details id="history" class="card"><summary><span data-ar="طلباتي والفيديوهات" data-en="My requests and videos">طلباتي والفيديوهات</span> <b id="num">0</b></summary><div id="list"></div><div id="result" hidden><video playsinline controls preload="none" id="film"></video><button class="btn" id="save"><span data-ar="تنزيل فيديو المثال" data-en="Download sample video">تنزيل فيديو المثال</span></button></div></details>
+<h1 class="section-title" data-ar="أنشئ إعلانك" data-en="Create your ad">أنشئ إعلانك</h1><section class="grid">
+<div class="card">
+
+<div class="formgroup">
+<label for="imageInput" class="label" data-ar="صورة المنتج" data-en="Product image">صورة المنتج</label>
+<label class="upload" for="imageInput" id="drop">
+<div id="uploadPrompt">
+<div class="ico">＋</div>
+<b data-ar="ارفع صورة المنتج" data-en="Upload product image">ارفع صورة المنتج</b>
+<div class="label" data-ar="JPG أو PNG أو WebP حتى ٥ ميجابايت" data-en="JPG / PNG or WebP up to 5 MB">JPG أو PNG أو WebP حتى ٥ ميجابايت</div>
+</div>
+<img id="imagePreview" class="hidden" alt="Product preview">
+</label>
+<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+</div><button class="pill" id="example"><span data-ar="جرب مثال العطر" data-en="Try perfume example">جرب مثال العطر</span></button>
+<div class="formgroup">
+<label for="productName" class="label" data-ar="اسم المنتج (اختياري)" data-en="Product name (optional)">اسم المنتج (اختياري)</label>
+<input class="field" id="productName" placeholder="مثال: عطر روز / e.g. Rose perfume">
+</div>
+
+
+
+<div class="formgroup">
+<label class="label" data-ar="جودة الفيديو" data-en="Video quality">جودة الفيديو</label>
+<div class="seg">
+<button class="active" data-quality="standard"><span data-ar="قياسي" data-en="Standard">قياسي</span><small class="quotaNote" hidden></small></button>
+<button data-quality="cinematic"><span data-ar="سينمائي" data-en="Cinematic">سينمائي</span><small class="quotaNote" hidden></small></button>
+</div>
+</div>
+
+<div class="formgroup">
+<label id="voiceChoice" style="display:block;margin-bottom:6px"><input type="checkbox" id="withVoice" autocomplete="off"> <span data-ar="إضافة صوت شخص يتكلم" data-en="Add a spoken voiceover">إضافة صوت شخص يتكلم</span><small class="quotaNote" hidden></small></label>
+<small data-ar="هذا الخيار يضيف تعليقًا بصوت متحدث يقرأ النص. الموسيقى والمؤثرات الصوتية شيء مختلف ولا تحتاج رصيد صوت." data-en="This adds a spoken narration. Background music and sound effects are separate and do not use a voice credit.">هذا الخيار يضيف تعليقًا بصوت متحدث يقرأ النص. الموسيقى والمؤثرات الصوتية شيء مختلف ولا تحتاج رصيد صوت.</small>
+<label for="voiceLang" class="label" data-ar="لغة الصوت" data-en="Voice language">لغة الصوت</label>
+<select class="select" id="voiceLang">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</div>
+
+<div class="formgroup">
+<label for="accent" class="label" data-ar="اللهجة / النبرة" data-en="Accent / tone">اللهجة / النبرة</label>
+<select class="select" id="accent">
+<option>السعودية — Saudi</option>
+<option>الخليجية — Gulf</option>
+<option>العربية الفصحى — Modern Standard Arabic</option>
+<option>English — Neutral</option>
+</select>
+</div>
+
+<div id="scriptBox" hidden>
+<div class="formgroup"><label class="label" for="voiceScript" data-ar="نص التعليق الصوتي (اختياري)" data-en="Voiceover script (optional)">نص التعليق الصوتي (اختياري)</label>
+<textarea id="voiceScript" maxlength="3000" placeholder="اكتب النص كما تريد سماعه / Write the words to be spoken"></textarea>
+<small data-ar="إذا تركته فارغًا نصيغ النص من وصفك ويُخصم رصيد صوت واحد." data-en="Leave blank for us to write it from your brief. One voice credit still applies.">إذا تركته فارغًا نصيغ النص من وصفك ويُخصم رصيد صوت واحد.</small></div></div>
+<div class="formgroup">
+<label for="brief" class="label" data-ar="وصف الإعلان أو نقاط البيع" data-en="Ad brief or selling points">وصف الإعلان أو نقاط البيع</label>
+<textarea id="brief" required maxlength="3000" placeholder="ما الذي يميز المنتج؟ من الجمهور المستهدف؟ / What makes it special?"></textarea><small id="length"></small>
+</div>
+<div class="review">
+<strong data-ar="الخصم عند إرسال الطلب" data-en="Credits used on submission">الخصم عند تأكيد الطلب</strong>
+<div id="cost" aria-live="polite"></div><small id="remaining" aria-live="polite"></small>
+</div>
+<div class="status" id="status" aria-live="polite"></div><button class="btn wide" id="submit"><span data-ar="إرسال طلب تجريبي" data-en="Submit demo request">إرسال طلب تجريبي</span></button>
+</div>
+<aside class="card guide">
+<h2 data-ar="كيف تستلم إعلانك؟" data-en="How it works">كيف تستلم إعلانك؟</h2>
+<ol><li><strong data-ar="ارفع صورة المنتج" data-en="Upload a product photo">ارفع صورة المنتج</strong><p data-ar="اختر صورة واضحة واكتب أهم ميزة للمنتج والجمهور المستهدف." data-en="Choose a clear photo. Tell us the key benefit and who the ad is for.">اختر صورة واضحة واكتب أهم ميزة تبي تبرزها والجمهور اللي تستهدفه.</p></li>
+<li><strong data-ar="حدد أسلوب الإعلان" data-en="Choose your style">حدد أسلوب الإعلان</strong><p data-ar="اختر قياسي أو سينمائي وأضف تعليقًا صوتيًا إذا رغبت. راجع الخصم من رصيدك قبل الإرسال." data-en="Choose Standard or Cinematic and optional voiceover. Check the credit cost before sending.">اختر قياسي أو سينمائي وأضف تعليقًا صوتيًا إذا رغبت. راجع الخصم من رصيدك قبل الإرسال.</p></li>
+<li><strong data-ar="تابع طلبك داخل سلة" data-en="Track your request in Salla">تابع طلبك داخل سلة</strong><p data-ar="بعد الإرسال يدخل طلبك قائمة الانتظار. يبدأ فريقنا بإعداد الفيديو باستخدام الذكاء الاصطناعي وتتغير الحالة إلى «قيد التنفيذ»." data-en="Your request enters the queue. When our team starts producing your video using AI the status changes to In progress.">بعد الإرسال يدخل طلبك قائمة الانتظار. يبدأ فريقنا بإعداد الفيديو باستخدام الذكاء الاصطناعي وتتغير الحالة إلى «قيد التنفيذ».</p></li>
+<li><strong data-ar="حمل الفيديو" data-en="Download your video">حمل الفيديو</strong><p data-ar="افتح «طلباتي والفيديوهات». عند ظهور «مكتمل» اضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو»." data-en="When marked Completed open My requests and videos and select Get video link then Download video.">عند ظهور «مكتمل» افتح «طلباتي والفيديوهات» واضغط «تجهيز رابط الفيديو» ثم «تنزيل الفيديو».</p></li></ol>
+<details><summary data-ar="ماذا لو انتهت صلاحية الرابط؟" data-en="What if the link expires?">ماذا لو انتهت صلاحية الرابط؟</summary>
+<p data-ar="رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد." data-en="Download links last 10 minutes. Generate a fresh link from the same request without submitting another order.">رابط التنزيل صالح لمدة ١٠ دقائق. تقدر تجهز رابطًا جديدًا من نفس الطلب بدون إرسال طلب جديد.</p></details>
+<details><summary data-ar="كيف يُحسب الرصيد؟" data-en="How do credits work?">كيف يُحسب الرصيد؟</summary>
+<p data-ar="كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة ويبقى رصيد الصوت كما هو عند إلغائه قبل الإرسال." data-en="Each order uses one video of the selected type from your total. Voiceover uses one separate voice credit only when enabled.">كل طلب يخصم فيديو واحدًا من النوع المختار ضمن الإجمالي. التعليق الصوتي يخصم وحدة صوت مستقلة عند تفعيله فقط.</p></details>
+<details><summary data-ar="أمثلة لطلبات افتراضية" data-en="Sample briefs">أمثلة لطلبات افتراضية</summary>
+<p data-ar="عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للحظات اللي تبقى عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد." data-en="Perfume · Cinematic with voice — Close up of the bottle at sunset. Script “Rose for moments that last.” Uses one cinematic video and one voiceover.">عطر · سينمائي مع صوت — لقطة قريبة للزجاجة بضوء الغروب. نص التعليق «للحظات اللي تبقى عطر روز». الخصم فيديو سينمائي واحد وتعليق واحد.</p>
+<p data-ar="قهوة · قياسي بدون تعليق صوتي — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط." data-en="Coffee · Standard without voice — Show the grind then a slow pour. End on the package. Uses one standard video only.">قهوة · قياسي بدون تعليق صوتي — ابدأ بطحن البن ثم صب القهوة ببطء. اختم بصورة العبوة. الخصم فيديو قياسي واحد فقط.</p></details>
+<details><summary data-ar="كيف أكتب وصفًا واضحًا؟" data-en="What should I include in my brief?">كيف أكتب وصفًا واضحًا؟</summary>
+<p data-ar="مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة وركز على التغليف. اختم بعبارة «اطلبه الآن»." data-en="Example — A rose perfume for gifting. Show the bottle in warm light and highlight the packaging and end with “Order now”.">مثال — عطر ورد للهدايا. أظهر تفاصيل العبوة بإضاءة دافئة وركز على التغليف. اختم بعبارة «اطلبه الآن».</p></details>
+</aside>
+</section></div><footer class="foot">© <span id="year"></span> AdMatic AI</footer>
+
+</main>
+
+<!-- Original AdMatic AI functionality -->
+<script>
+const $=s=>document.querySelector(s);
+let lang='ar',quality='standard',imageUrl='';
+$('#year').textContent=new Date().getFullYear();
+
+$('#langBtn').onclick=()=>{
+  lang=lang==='ar'?'en':'ar';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('#langBtn').textContent=lang==='ar'?'English':'العربية';
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{
+    el.textContent=el.dataset[lang];
+  });
+};
+
+document.querySelectorAll('[data-quality]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-quality]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  quality=b.dataset.quality;
+});
+
+$('#imageInput').onchange=e=>{
+  const f=e.target.files[0];
+  if(!f){
+    $('#imagePreview').classList.add('hidden');
+    $('#uploadPrompt').classList.remove('hidden');
+    return;
+  }
+  if(f.size>5242880 || !/^image\/(png|jpeg|webp)$/.test(f.type)){
+    e.target.value='';
+    $('#imagePreview').classList.add('hidden');
+    $('#uploadPrompt').classList.remove('hidden');
+    alert(lang==='ar'?'اختر صورة PNG أو JPG أو WebP حتى ٥ ميجابايت':'Choose PNG, JPG or WebP up to 5 MB');
+    return;
+  }
+  if(imageUrl)URL.revokeObjectURL(imageUrl);
+  imageUrl=URL.createObjectURL(f);
+  $('#imagePreview').src=imageUrl;
+  $('#imagePreview').classList.remove('hidden');
+  $('#uploadPrompt').classList.add('hidden');
+};
+function requestBrief(){
+ const script=$('#withVoice').checked?$('#voiceScript').value.trim():'';
+ const brief=$('#brief').value.trim();
+ return [$('#productName').value.trim(),script?'نص التعليق الصوتي\n'+script+'\n\nوصف الإعلان\n'+brief:brief].filter(Boolean).join('\n');
+}
+function updateDetails(){
+ $('#scriptBox').hidden=!$('#withVoice').checked;
+  const voice=$('#withVoice').checked, ar=lang==='ar';
+  const type=quality==='cinematic'?(ar?'سينمائي':'Cinematic'):(ar?'قياسي':'Standard');
+  $('#cost').textContent=ar?'فيديو '+type+' واحد'+(voice?' + صوت شخص يتكلم (رصيد صوت واحد)':' بدون صوت متحدث (الموسيقى والمؤثرات لا تخصم رصيد صوت)'):
+    '1 '+type+' video'+(voice?' + spoken human voiceover (1 voice credit)':' without spoken voice (music and sound effects do not use voice credits)');
+  const count=requestBrief().length;
+  $('#length').textContent=count+(ar?' من ٣٠٠٠ حرف شاملة الاسم والنص والعناوين':' / 3000 characters including name, script and headings');
+  $('#length').style.color=count>3000?'var(--danger)':'var(--muted)';
+  for(const id of ['#voiceLang','#accent']) $(id).closest('.formgroup').classList.toggle('voiceOff',!voice);
+  document.querySelectorAll('[data-quality]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.quality===quality)));
+}
+document.querySelectorAll('[data-quality],#langBtn').forEach(el=>el.addEventListener('click',updateDetails));
+document.querySelectorAll('#productName,#voiceScript,#brief,#withVoice').forEach(el=>el.addEventListener('input',updateDetails));
+updateDetails();
+const tr=(a,b)=>lang==='ar'?a:b, voice=$('#withVoice'),send=$('#submit'),orders=[],credits={standard:12,cinematic:3,voice:8};
+let sample=false,busy=false;
+const videoURL='https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/ruby-perfume.mp4';
+$('#gate').onsubmit=e=>{
+ e.preventDefault();
+ if($('#user').value.trim().toLowerCase()!=='review@example.com'||$('#pass').value!=='AdMatic-Demo-27'){$('#error').hidden=false;return}
+ $('#gate').reset();$('#gate').hidden=true;$('#studio').hidden=false;$('#planPill').hidden=false;render()
+};
+$('#example').onclick=()=>{sample=true;$('#imageInput').value='';$('#imagePreview').src='data:image/jpeg;base64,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';$('#imagePreview').classList.remove('hidden');$('#uploadPrompt').classList.add('hidden');$('#productName').value=tr('عطر روبي','Ruby perfume');$('#brief').value=tr('إعلان عطر بإضاءة ذهبية ولقطات قريبة للزجاجة','Perfume ad with golden lighting and close-ups of the bottle');updateDetails()};
+$('#imageInput').addEventListener('change',()=>sample=false)
+function render(){
+ const c=credits,none=tr('نفد الرصيد','Out of credits')
+ $('#planPill').textContent='Pro · '+(c.standard+c.cinematic)
+ $('#remaining').textContent=tr('المتبقي ','Remaining ')+c.standard+tr(' قياسي · ',' Standard · ')+c.cinematic+tr(' سينمائي · ',' Cinematic · ')+c.voice+tr(' تعليق صوتي',' Voiceovers')
+ document.querySelectorAll('[data-quality]').forEach(b=>{b.disabled=!c[b.dataset.quality];let n=b.querySelector('small');n.hidden=!b.disabled;n.textContent=none;b.classList.toggle('active',b.dataset.quality===quality)})
+ voice.disabled=!c.voice;if(voice.disabled)voice.checked=false;
+ $('#voiceChoice').classList.toggle('off',voice.disabled);$('#voiceChoice small').hidden=!voice.disabled;$('#voiceChoice small').textContent=none;
+ send.disabled=busy||!c[quality];updateDetails()
+ $('#num').textContent=orders.length;$('#list').replaceChildren()
+ for(const o of orders){let p=document.createElement('p');p.textContent='#'+o.id+' · '+o.name+' · '+(o.q==='standard'?tr('قياسي','Standard'):tr('سينمائي','Cinematic'))+(o.v?tr(' مع تعليق',' with voiceover'):'')+' · '+(o.done?tr('مكتمل','Completed'):tr('قيد التنفيذ','Processing'));$('#list').append(p)}
+}
+$('#langBtn').addEventListener('click',render)
+send.onclick=()=>{
+ if(busy||!credits[quality]||voice.checked&&!credits.voice)return
+ if((!sample&&!$('#imageInput').files.length)||!$('#brief').value.trim()||requestBrief().length>3000){$('#status').textContent=tr('اختر صورة وأدخل وصفا ضمن حد الأحرف أو جرب مثال العطر','Add an image and a brief within the limit or try the perfume example');return}
+ busy=true;let o={id:orders.length+1,q:quality,v:voice.checked,name:$('#productName').value.trim()||tr('إعلان','Ad')};orders.unshift(o);credits[quality]--;if(o.v)credits.voice--;
+ if(!credits[quality])quality=credits.standard?'standard':'cinematic'
+ $('#status').textContent='';$('#history').open=true;render();$('#history').scrollIntoView({block:'start'})
+ setTimeout(()=>{o.done=true;busy=false;$('#result').hidden=false;if(!$('#film').src)$('#film').src=videoURL;render()},1600)
+}
+$('#save').onclick=async()=>{try{let res=await fetch(videoURL,{credentials:'omit'});if(!res.ok)throw Error();let a=document.createElement('a');a.href=URL.createObjectURL(await res.blob());a.download='AdMatic-Perfume.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch{location.href=videoURL+'?download=AdMatic-Perfume.mp4'}}
+</script></body></html>
