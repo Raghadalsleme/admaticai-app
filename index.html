@@ -97,7 +97,7 @@ summary{cursor:pointer;font-weight:650}
 #imageInput{margin-top:8px;font-size:13px}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.guide{grid-row:1}.guide li{margin:12px 0}.guide p{font-size:14px}}
 #showreel[hidden]{display:none}
-.reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:auto;gap:16px}
+.reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1132px;margin:auto;gap:16px}
 .reel-grid figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column}
 .reel-grid video{display:block;width:100%;aspect-ratio:9/16;background:#100d13;object-fit:contain}
 
@@ -226,6 +226,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 <section id="showreel" hidden aria-labelledby="work-title">
 <h2 class="section-title" id="work-title" data-ar="نماذج من أعمالنا" data-en="Our work">نماذج من أعمالنا</h2>
 <div class="reel-grid">
+<figure><video controls playsinline preload="metadata" aria-labelledby="filmPerfume" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/ruby-perfume.mp4#t=0.1"></video><figcaption><span id="filmPerfume" data-ar="العطر" data-en="Perfume">العطر</span><time dir="ltr" datetime="PT20S">00:20</time></figcaption></figure>
 <figure><video controls playsinline preload="metadata" aria-labelledby="film0" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/hf_20261231_224757_2c2ab6b6-6fcd-4456-8de0-a38e8e30149d.mp4#t=0.1"></video><figcaption><span id="film0" data-ar="الساعة" data-en="Watch">الساعة</span><time dir="ltr" datetime="PT20S">00:20</time></figcaption></figure>
 <figure><video controls playsinline preload="metadata" aria-labelledby="film2" src="https://nincaaxgnnpdohiutath.supabase.co/storage/v1/object/public/admatic-samples/qishr-ad-tiktok.mp4#t=0.1"></video><figcaption><span id="film2" data-ar="قشر" data-en="Qishr">قشر</span><time dir="ltr" datetime="PT21S">00:21</time></figcaption></figure>
 </div></section>
@@ -233,7 +234,7 @@ document.getElementById('themeSwitch').onclick=()=>{
 (()=>{
  const gallery=document.getElementById('showreel');
  const clips=[...gallery.querySelectorAll('video')];
- const ready=()=>{gallery.hidden=!clips.every((v,i)=>v.readyState>=1&&!v.error&&Math.abs(v.duration-[20,21][i])<1)};
+ const ready=()=>{gallery.hidden=!clips.every((v,i)=>v.readyState>=1&&!v.error&&Math.abs(v.duration-[20,20,21][i])<1)};
  clips.forEach(v=>{
  v.addEventListener('loadedmetadata',ready);
  v.addEventListener('play',()=>clips.forEach(other=>{if(other!==v)other.pause()}));
