@@ -627,7 +627,25 @@ updateDetails();
       }catch{if(n!==seq)return;area.replaceChildren();add(area,'p','تعذر تحميل الطلبات. أعد فتح التطبيق أو حاول لاحقًا.','Unable to load orders. Reopen the app or try later.')}
     }
     orders.ontoggle=()=>{if(orders.open)historyPage()};
-    document.querySelector('header.top').after(orders);
+    const shortcuts=document.createElement('div');
+    shortcuts.style.cssText='display:flex;align-items:flex-start;gap:10px;margin-bottom:20px';
+    orders.style.cssText+=';flex:1;min-width:0;margin-bottom:0';
+    shortcuts.append(orders);
+    const portfolio=document.getElementById('showreel');
+    const workLink=add(shortcuts,'button','أعمالنا','Our work');
+    workLink.type='button';
+    workLink.style.cssText='background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:650;white-space:nowrap';
+    const syncWork=()=>{workLink.hidden=portfolio.hidden};
+    new MutationObserver(syncWork).observe(portfolio,{attributes:true,attributeFilter:['hidden']});
+    syncWork();
+    workLink.onclick=()=>{
+      const heading=document.getElementById('work-title');
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+      portfolio.style.scrollMarginTop='16px';
+      portfolio.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+    };
+    document.querySelector('header.top').after(shortcuts);
     stage = "ready";
     for (const el of appElements) el.inert = false;
     panel.remove();
