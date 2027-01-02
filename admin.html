@@ -25,7 +25,12 @@ function render(x){
 const request=(action,body)=>api(action,body,x.site);
 const card=node($('rows'),'article'),head=node(card,'div');head.className='line';
 node(head,'strong',x.site==='zid'?'زد':'سلة');node(head,'em',labels[x.status]);node(head,'time',new Date(x.created_at).toLocaleString('ar-SA-u-ca-gregory'));
-node(card,'code',x.id);node(card,'p',x.brief);node(card,'small',[x.quality,x.voice===false?"بدون صوت":x.voice_language,x.voice_dialect].join(' · '));
+const merchant=x.zid_stores||x.stores||{},number=merchant.salla_store_id||x.store_id;
+node(card,'h3',merchant.store_name||('متجر '+(number||'غير مسمّى')));
+if(number)node(card,'div','رقم المتجر · '+number);
+node(card,'code',x.id);
+node(card,'small',[(x.quality==='standard'?'قياسي':'سينمائي'),(x.voice??x.wants_voice)===false?'بدون صوت':['تعليق صوتي',x.voice_language,x.voice_dialect].filter(Boolean).join(' · '),x.notified_at?'قَبِل مزوّد البريد الإشعار':'الإرسال غير مؤكّد'].join('  |  '));
+node(card,'p',x.brief).style.whiteSpace='pre-wrap';
 const actions=node(card,'nav');actions.style.marginTop='14px';
 const btn=(text,fn)=>{const b=node(actions,'button',text);b.onclick=()=>run(fn);return b};
 function fileLink(title,action){const b=btn(title,async()=>{const d=await request(action,{id:x.id});const a=node(actions,'a','تنزيل الآن');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';setTimeout(()=>a.remove(),240000)})}
@@ -68,6 +73,8 @@ $('total').textContent='الطلبات '+d.count+' · صفحة '+(page+1);$('nex
 document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>run(async()=>{
 site=b.dataset.site;page=0;document.querySelectorAll('[data-site]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));await list()
 }));
+const linkedOrder=new URLSearchParams(location.search).get('order');
+if(linkedOrder&&/^[a-f0-9-]{36}$/.test(linkedOrder))$('search').value=linkedOrder;
 $('login').onsubmit=e=>{e.preventDefault();run(async()=>{const password=$('pw').value;$('pw').value='';jwt=(await api('login',{email:$('email').value.trim(),password})).access;$('login').hidden=true;$('exit').hidden=$('panel').hidden=false;await list()})};
 $('exit').onclick=()=>{if(!busy)logout()};$('filter').onchange=$('refresh').onclick=()=>run(()=>{page=0;return list()});
 $('prev').onclick=()=>run(()=>{page--;return list()});$('next').onclick=()=>run(()=>{page++;return list()});
